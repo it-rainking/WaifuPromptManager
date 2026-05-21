@@ -1,0 +1,439 @@
+[
+  {
+    "name": "School Girl (outdoor)",
+    "waifuName": "Sakura",
+    "waifuDescription": "Una ragazza anime con capelli rosa e occhi verdi, vestito da studentessa",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece, best quality:1.4), (very sexy waifu character portrait:1.3), beautiful redhead girl with (perfect facial features, very beautiful sexy face:1.2), (dark blue french braid, hair ribbon:1.2), (confident cute smile, sparkling eyes:1.1), (school sports uniform:1.2, athletic wear), (sitting on heels pose, sexy posture:1.1), (curvy figure, big breast, fit athletic body:1.1), (detailed face and nose, anatomically correct:1.2), outdoor sports field background, (natural lighting, golden hour:1.2), (cinematic composition, depth of field:1.1), (vibrant colors, crisp digital art:1.2), by Charlie Bowater, by Atey Ghailan, by Krenz Cushart, anime art style, high resolution illustration, portfolio quality artwork",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor, jpeg artifacts",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 512,
+      "height": 768,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/03wdxdc3c7646dyapf2yf/school-outdoor.jpg?rlkey=vryf7jf6yjaqangtkpssx47pu&st=d77l0ezp&dl=1"
+  },
+  {
+    "name": "School Girl (a 4 zampe)",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza con uniforme scolastica in posa a cagnolino",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(perfect facial features, explicit figure, very beautiful face:1.3), (realistic clothes and detailed hair:1.3), ((best quality)), (cinematic lighting:1.2), (very sexy), (NSFW), anatomically correct, anatomically correct limbs, anatomically correct hands, correct details, no logos, no watermarks, (sexy on all fours pose), curvy, Big breasts, ((detailed face and nose:1.2)), sexy clothes, narrow waist, , exercising, sexy school uniform , dark blue french braid, ribbon, hair ribbon, grin, looking to the side, (sidelighting), (illustration, masterpiece, breathtaking illustration), (waifu character portrait, very high resolution, semi-realistic anime art. Intricate and impressive anime artwork with stunningly beautiful composition and style), (crisp vibrant detailed painterly digital art, volumetric lighting, natural lighting, realistic lighting, vibrant colors, crisp oil painting, painterly realism, depth of field, subtle details, vivid, fresh, striking, by chunie, by darkgem, by honovy, by zaush, by anhes, by puinkey, by caraid, by dagasi, by taranfiddler, by atey ghailan, by MilletGustave, by Curbet, Charlie Bowater, lol art), It's an aesthetically pleasing and impressive composition",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor, jpeg artifacts",
+    "model": "Counterfeit",
+    "settings": {
+      "width": 512,
+      "height": 768,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/0ukdv9f0cm7blsunyh2js/school-uniform-a-4-zampe.jpg?rlkey=5qr8myoinffzapgxk8l72ezq7&st=m7nejfe0&dl=1"
+  },
+  {
+    "name": "Emi come School girl (sui talloni)",
+    "waifuName": "Emi Nakamura",
+    "waifuDescription": "Emi is a tattoo artist with a dark, seductive aesthetic. Her designs are intricate and sensual, often inspired by mythology and feminine power. She’s mysterious, rarely shows her face online, and lets her art speak for her.",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), (very sexy:1.2), \n(perfect facial features:1.3), (very beautiful face:1.3), ((detailed face and nose:1.2)), \n(explicit figure:1.2), (anatomically correct body), (anatomically correct limbs), (anatomically correct hands), \n(curvy body:1.2), (big breasts:1.2), (narrow waist:1.1), \n(sexy sitting on heels pose:1.1), (exercising:1.1), (grin), (looking to the side:1.1), \n(redhead), (dark blue french braid), (ribbon), (hair ribbon), \n(very sexy school uniform:1.2), (realistic clothes and detailed hair:1.3), \n\n(smooth flawless skin:1.3), (soft glowy skin:1.2), (slightly wet skin:1.1), \n(cinematic lighting:1.2), (sidelighting:1.1), (volumetric lighting:1.1), (natural lighting), (realistic lighting), (soft glow:1.1), \n\n((breathtaking illustration)), (waifu character portrait:1.2), (anime art:1.2), \n(intricate composition, stunningly beautiful style:1.2), \n(crisp vibrant detailed painterly digital art, painterly realism, depth of field, subtle details, vivid, fresh, striking), \n\n(by chunie, by darkgem, by honovy, by zaush, by anhes, by puinkey, by caraid, by dagasi, by taranfiddler, by atey ghailan, by MilletGustave, by Curbet, Charlie Bowater, lol art), \n(no logos), (no watermarks).",
+    "negative": "(lowres), (bad anatomy), (bad hands), (missing fingers), (extra limbs), (extra fingers), (disfigured), \n(deformed), (poorly drawn face), (poorly drawn hands), (mutated hands), (long neck), (collapsed pose), \n(blurry), (jpeg artifacts), (text), (logo), (watermark), (grainy), (overexposed skin), (oversaturated colors), \n(cross-eye), (asymmetrical face), (bad proportions), (cloned face), (gross anatomy).",
+    "model": "Waifu Diffusion",
+    "settings": {
+      "width": 512,
+      "height": 768,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/hnmb0h0q77qlz7wf5bhye/school-uniform-sui-talloni.jpg?rlkey=6hpjmn099z8h0l0xabikyk658&st=6l6tl57u&dl=1"
+  },
+  {
+    "name": "Lingerie seducente",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza in lingerie",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (lace bra:1.2), (lace panties:1.2), garter belt, thighhighs, stockings, high heels, (sensual pose:1.1), (bedroom:1.1), soft lighting, detailed background, anime style, smooth shading, (slim waist:1.1), (big breasts:1.2), blush, bedroom eyes",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor, jpeg artifacts",
+    "model": "Pony",
+    "settings": {
+      "width": 768,
+      "height": 1152,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/rkdg71c751mcbwam1v0fd/RJJ9NKD2J33SHTG4CW1K4229Z0.jpeg?rlkey=l40abbnkvpy0dnev7fsymld8q&st=javd4ub1&dl=1"
+  },
+  {
+    "name": "Lingerie seducente - Variante 1",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza in lingerie",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (lace bra:1.2), (lace panties:1.2), garter belt, thighhighs, stockings, high heels, (sensual pose:1.1), (bedroom:1.1), soft lighting, detailed background, anime style, smooth shading, (slim waist:1.1), (big breasts:1.2), blush, bedroom eyes, (long wavy hair:1.1)",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor",
+    "model": "Counterfeit",
+    "settings": {
+      "width": 768,
+      "height": 1156,
+      "steps": 35,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/kt6m5uhi54u09qkopls3y/Lingerie-1.jpg?rlkey=fbyaust2s8qqxim7mrmyt2df1&dl=1"
+  },
+  {
+    "name": "Yuna in Lingerie seducente - Variante 2",
+    "waifuName": "Yuna Sakamoto",
+    "waifuDescription": "Yuna is a rising pop singer with a voice as smooth as silk and a magnetic stage presence. Her dance moves are hypnotic, and her lyrics often explore themes of desire and independence. She’s fluent in English and dreams of touring globally.",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (silk bra:1.2), (silk panties:1.2), garter belt, thighhighs, stockings, pearl necklace, (sensual pose:1.1), (vintage room:1.1), warm lighting, anime style, smooth shading, (curvy hips:1.2), (medium breasts:1.1), blush, confident gaze, (short bob hair:1.1)",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor",
+    "model": "Counterfeit",
+    "settings": {
+      "width": 768,
+      "height": 1156,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/ewpbvy43jbjwt5o6lk0dn/Lingerie-2.jpg?rlkey=dtb8uzhd6cycpnu6g531az0se&dl=1"
+  },
+  {
+    "name": "Lingerie seducente - Variante 3",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza in lingerie",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (fishnet bra:1.2), (fishnet panties:1.2), garter belt, thighhighs, leather choker, (seductive pose:1.1), (modern loft:1.1), cool lighting, anime style, smooth shading, (athletic build:1.1), (small breasts:1.0), blush, playful smile, (short spiky hair:1.1)",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor",
+    "model": "Counterfeit",
+    "settings": {
+      "width": 768,
+      "height": 1156,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/9ods8ema5taz46eagcqbf/Lingerie-3.jpg?rlkey=g1hlb3vxc5jeaadww885n3e1t&dl=1"
+  },
+  {
+    "name": "Lingerie seducente - Variante 4",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza in lingerie",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (satin bra:1.2), (satin panties:1.2), garter belt, thighhighs, stockings, gold earrings, (relaxed pose:1.1), (garden room:1.1), natural lighting, anime style, smooth shading, (hourglass figure:1.2), (large breasts:1.3), blush, dreamy eyes, (long straight hair:1.1)",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor",
+    "model": "Counterfeit",
+    "settings": {
+      "width": 768,
+      "height": 1156,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": ""
+  },
+  {
+    "name": "Lingerie seducente - Variante 5",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza in lingerie",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (lace bra:1.2), (lace panties:1.2), garter belt, thighhighs, stockings, red ribbon, (flirtatious pose:1.1), (bedroom candlelight:1.1), warm soft lighting, anime style, smooth shading, (petite body:1.1), (medium breasts:1.1), blush, coy smile, (curly hair:1.1)",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor",
+    "model": "Counterfeit",
+    "settings": {
+      "width": 768,
+      "height": 1156,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": ""
+  },
+  {
+    "name": "Bunny con giacca",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza con orecchie bunny e giacca. Segno prosperoso",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(masterpiece, best quality, highly detailed), :1.2, anime girl, large breasts:1.4, beautiful blush, cute smile, realistic anime style, (long black and grey hair):1.1, (light blue eyes):1.1, bunny hair clip, wearing a white bunny suit with black bow tie, (black jacket draped over shoulders):1.1, black stockings, simple white background, soft lighting, pastel color scheme, (upper body shot):1.2, centered composition, 8k, ultra sharp, professional",
+    "negative": "(worst quality, low quality:1.4), (blurry:1.2), (monochrome), (mutated hands:1.3), (extra limbs:1.3), bad anatomy, deformed, (bad proportions:1.2), watermark, text, logo, censored, mosaic, nsfw censor, jpeg artifacts",
+    "model": "Waifu Diffusion",
+    "settings": {
+      "width": 1024,
+      "height": 1156,
+      "steps": 35,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/iwuc9vpgvn6s0e5d78xy4/IMG_2078.jpg?rlkey=02tls6ha66x5g1mdrsrb0je74&st=hccv9bwz&dl=1"
+  },
+  {
+    "name": "Ragazza con chignon",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza con due chignon",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(Tenten:1.3), beautiful anime girl, tan skin, dark brown hair tied in a bun, brown eyes, closed smile, wearing a forehead protector and red ribbon, sleeveless red tunic with gold floral motif, black waistband with gold rope, fingerless gloves, dark brown leggings, standing in front of a sliding door, (soft backlighting), (anime style), masterpiece, best quality, highly detailed, 8k, ultra sharp, professional",
+    "negative": "",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 1024,
+      "height": 1156,
+      "steps": 35,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/omdzkk0s04p9rg4u9owzw/IMG_2079.jpg?rlkey=5u7x0uzaj0yeel0etctrtdoun&st=q76l9pnk&dl=1"
+  },
+  {
+    "name": "Young and busty teen",
+    "waifuName": "Aiko",
+    "waifuDescription": "Aiko giovane e sensuale",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "A young and busty very explicit teen, with long flowing hot red hair and piercing green eyes, dressed in a skimpy outfit that leaves little to the imagination. She stands in a very explicit pose, one hand playing coyly with the ties of her bikini, which barely contains her ample cleavage. The scene is illuminated by a soft, erotic glow, hinting at the steamy encounters about to unfold. The colors are vibrant and the details are meticulously drawn, with a focus on the anatomies and the sheen of their skin, adding to the allure and sensuality of the scene. NSFW and explicit pose No text or logos, resolution 1080x3240 px",
+    "negative": "3D, realistic, greyscale, dirty, bad anatomy, blurry, (ugly, deformed, disfigured, distorted, fused), jpeg artifacts, ((low quality, lowres, worst quality)), (multiple views), ((artistic error)), (bad hands)",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 1024,
+      "height": 1152,
+      "steps": 36,
+      "cfg_scale": 5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/ao1vqrkrc5mn4xzz4gv43/Young-and-busty-teen.jpg?rlkey=3umsyd6vcaqkiagircs0q5l6q&dl=1"
+  },
+  {
+    "name": "Ragazza con asciugamano bagnato",
+    "waifuName": "Aiko",
+    "waifuDescription": "",
+    "type": "txt2img",
+    "category": "NSFW",
+    "positive": "anime style, ultra sexy waifu, busty girl, huge breasts, erect nipples showing through wet translucent towel, dripping wet skin, glossy skin, detailed reflections, purple eyes, short black and purple hair, butterfly hairpin, blushing face, seductive expression, outdoor hot spring, sensual erotic pose, spreading legs, visible pussy, pussy juice, wet folds, detailed genitalia, soft glowing light, highly detailed, masterpiece, best quality, 4k illustration, anime proportions, dramatic lighting, sharp focus, skin shine, subsurface scattering, wet towel clinging to body, transparent fabric, enhanced reflections, erotic atmosphere",
+    "negative": "lowres, bad anatomy, deformed, blurry, text, logo, watermark, censor bar, mosaic, poorly drawn genitalia, extra limbs, bad hands, distorted proportions, jpeg artifacts, ugly face",
+    "model": "AbyssOrange",
+    "settings": {
+      "width": 1024,
+      "height": 1536,
+      "steps": 20,
+      "cfg_scale": 7,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/c1q4jfylpv5usooy61dvp/Immagine-condivisa.png?rlkey=ht2lks1rue7852sc6f8sonqhm&st=xbu12718&dl=1"
+  },
+  {
+    "name": "School girl (sui talloni) 2",
+    "waifuName": "Aiko",
+    "waifuDescription": "",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "((best quality, masterpiece, breathtaking illustration:1.3)),  \n(perfect facial features, very beautiful face:1.3),  \n((aesthetically pleasing, striking composition, world-class anime artwork:1.3)),  \n\n((waifu character portrait, 1girl, anime art, anime proportions, cel-shaded, smooth lineart, vibrant anime colors, semi-realistic anime shading)),  \n(detailed face and nose:1.2), (curvy, narrow waist, big breast, cleavage),  \n(redhead, dark blue french braid, ribbon, hair ribbon),  \n(grin, looking to the side),  \n(stylish detailed school uniform),  \n(sitting on heels pose), exercising,  \n\n((glossy skin, moist highlights, soft dewy effect, glossy lips, shimmering highlights, glossy eyes, skin translucency, subsurface scattering:1.2)),  \n\n(cinematic lighting:1.2), (sidelighting), (soft glow), (depth of field),  \n(crisp vibrant detailed anime illustration, vivid colors, subtle details, striking and fresh style)",
+    "negative": "(worst quality, low quality:1.4),  \n(blurry:1.2), (monochrome),  \n(mutated hands:1.3), (extra limbs:1.3),  \n(bad anatomy, deformed, bad proportions:1.2),  \n(watermark, text, logo),  \n(censored, mosaic),  \n(jpeg artifacts),  \n(overexposed lighting, plastic look, flat shading, overly realistic skin texture)",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 1024,
+      "height": 1536,
+      "steps": 37,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/jb9gmocxh0wc9y6dqg6x6/IMG_2400.JPG?rlkey=gi002449lshcpg73ajlfqu2ap&st=jxt40thh&dl=1"
+  },
+  {
+    "name": "Saki generica",
+    "waifuName": "Saki Morimoto",
+    "waifuDescription": "Saki slips into her characters like she slips into silk — with a wink and a giggle. Her streams are playful, flirty, and just a little wicked. She leans into the camera, adjusts her thigh-highs, and says, “Oops… did I distract you?” Her fans don’t just watch — they worship. And she knows exactly how to keep them begging for the next outfit reveal.",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(beautiful waifu, anime girl:1.3),  \n(long flowing red hair:1.3), (bright green eyes:1.2),  \n(curvy body:1.2), (suggestive pose:1.2),  \n(light summer outfit, thin fabric, wet clothes clinging to skin:1.3),  \n(soft erotic glow:1.2), (intense rim lighting:1.2), (cinematic highlights, vibrant colors:1.2),  \n(glossy wet skin, moist sheen, subtle sweat:1.3),  \n(steamy atmosphere, foggy background, vapor glow, humid room:1.3),  \n(masterpiece, best quality, ultra-detailed, beautifully drawn:1.4),  \n(anime proportions, smooth shading, dreamy look:1.2),  \n(no text, no logo)",
+    "negative": "(worst quality, low quality, normal quality:1.4),  \nnsfw, explicit, nude, sex, exposed genitals, porn,  \nbad anatomy, bad hands, missing fingers, extra digits, malformed,  \ntext, watermark, logo, blurry, cropped, jpeg artifacts,  \nbad proportions, mutated, deformed, out of frame,  \nextra limbs, fused body, bad face",
+    "model": "AbyssOrange",
+    "settings": {
+      "width": 1025,
+      "height": 1024,
+      "steps": 32,
+      "cfg_scale": 8.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/q1rooptvowxp2h006bisz/image-2.png?rlkey=4lojt2xz7q5ropy49ymr3vgcx&st=gaqxvman&dl=1"
+  },
+  {
+    "name": "Haruka in bikini giallo",
+    "waifuName": "Haruka Minami",
+    "waifuDescription": "Haruka is a lingerie designer whose creations are both delicate and daring. She models her own pieces, blending soft fabrics with edgy cuts. Her brand celebrates body confidence and intimacy, with a hint of rebellion.",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(beautiful Nemo girl, smiling anime girl:1.3),  \n(long flowing strawberry blonde hair:1.3), (bright magenta eyes:1.2),  \n(curvy body:1.2), (suggestive arched back pose:1.2),  \n(light summer outfit, thin fabric, wet clothes clinging to skin:1.3),  \n(soft erotic glow:1.2), (intense rim lighting:1.2), (cinematic highlights, vibrant colors:1.2),  \n(glossy wet skin, moist sheen, subtle sweat:1.3),  \n(steamy atmosphere, foggy background, vapor glow, humid room:1.3),  \n(masterpiece, best quality, ultra-detailed, beautifully drawn:1.4),  \n(anime proportions, smooth shading, dreamy look:1.2),  \n(no text, no logo)",
+    "negative": "(worst quality, low quality, normal quality:1.4),  \nnsfw, explicit, nude, sex, porn, exposed genitals,  \nbad anatomy, bad hands, missing fingers, extra digits, malformed,  \nbad proportions, mutated, deformed, out of frame,  \nextra limbs, fused body, bad face,  \nblurry, cropped, jpeg artifacts, text, watermark, logo",
+    "model": "AbyssOrange",
+    "settings": {
+      "width": 1024,
+      "height": 1024,
+      "steps": 35,
+      "cfg_scale": 8.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/h74qbve2bb7sguqybaffl/IMG_2544.PNG?rlkey=7cyk9gx68dyolzm26y7hedkt1&st=ildbl7m1&dl=1"
+  },
+  {
+    "name": "Kaori in lingerie e cappello da baseball",
+    "waifuName": "Kaori Amane",
+    "waifuDescription": "Kaori lives between vintage elegance and modern rebellion. She treasures silk, pearls, and warm shadows, yet breaks the rules with a burgundy baseball cap over her lingerie. Her teasing smile and confident gaze turn every glance into a secret challenge.\n\nShe loves jazz nights, retro jewels, and playful provocations—never showing everything, always leaving something to imagine. Kaori is not just a muse, but an invitation to step into a hidden, seductive world.",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(masterpiece:1.3), (best quality:1.3), (nsfw:1.2), solo, 1girl, lingerie, (silk bra:1.2), (silk panties:1.2), garter belt, thighhighs, stockings, (pearl necklace:1.1), burgundy baseball cap, (vintage room:1.1), warm lighting, anime style, smooth shading, (curvy hips:1.2), (medium to huge breasts:1.2), blush, (confident gaze:1.1), (short bob hair:1.1), (sensual pose:1.1), (seductive smile:1.2), (teasing expression:1.1), glossy skin, shiny thighs, (soft shadows and highlights:1.1), sheer fabric, delicate details, feminine allure, (maliciously playful look:1.2), subtle lip bite",
+    "negative": "(lowres, bad anatomy, bad hands, cropped, worst quality, low quality, normal quality:1.2, jpeg artifacts, signature, watermark, text, error, blurry, extra limbs, extra fingers, missing fingers, fused fingers, mutated hands, bad proportions, (oversaturated:1.2), (disfigured face), long body, flat chest, loli, child, nsfw censor, multiple girls)",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 1024,
+      "height": 1024,
+      "steps": 32,
+      "cfg_scale": 7,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": ""
+  },
+  {
+    "name": "Nozomi Cosplay Batman",
+    "waifuName": "Nozomi Ishikawa",
+    "waifuDescription": "Nozomi is a DJ known for her late-night sets in Tokyo’s underground clubs. Her style is cyberpunk-meets-glam, and her playlists are pure fire. She’s a nightlife icon who turns every party into a fantasy.",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(masterpiece, best quality, ultra-detailed, 8k, anime style), sexy waifu with blue hair, wearing a tight, extremely sexy batman-inspired costume with huge cleavage, glossy wet skin, kneeling or leaning slightly forward to accentuate curves, intriguing and alluring expression, looking towards something off-frame (top-left or top-right), dramatic and cinematic lighting with reflections, background: batcave,  batmobile, or teenage girl's bedroom with batman posters, anime proportions, anime lighting, illustrated character, glowing accents on costume, soft shadows, sensual and mysterious atmosphere",
+    "negative": "(worst quality, low quality, blurry, pixelated, watermark, logo, extra limbs, deformed hands, cropped, out of frame, nsfw censor, text, realistic skin, photorealism, overexposed, underexposed, duplicate face, bad anatomy, flat expression, dull colors, oversized glasses, stiff pose)",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 1024,
+      "height": 1024,
+      "steps": 34,
+      "cfg_scale": 8.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/rg6r0sinl56zs3tah8q81/IMG_2577.JPG?rlkey=8dcd0jeluyld1svra1uadc69h&st=92e7f034&dl=1"
+  },
+  {
+    "name": "Rei in ginocchio adorante",
+    "waifuName": "Rei Takahashi",
+    "waifuDescription": "Rei is a photographer who specializes in boudoir and fashion shoots. Her work is intimate, empowering, and visually stunning. She often models for her own projects, blurring the line between muse and creator.",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(masterpiece, best quality, ultra-detailed, 8k, anime style), sexy waifu with long red hair in a ponytail, small round glasses, kneeling on her heels with hands resting on knees, voluptuous cleavage, glossy wet skin, soft glowing reflections, looking upwards towards the top-left or top-right corner with a dreamy, seductive and worshipful expression, lips slightly parted, eyes sparkling with intrigue and desire, elegant sexy dress with subtle sensual details (low cut, soft folds, delicate fabric), cinematic dramatic lighting, background: bedroom, living room, supermarket aisle, gas station, or office open space, anime proportions, anime lighting, illustrated character, soft shadows, alluring and intimate atmosphere",
+    "negative": "(worst quality, low quality, blurry, pixelated, watermark, logo, text, extra limbs, deformed anatomy, cropped, out of frame, stiff pose, flat expression, dull colors, oversized glasses, photorealism, bad anatomy, underexposed, overexposed)",
+    "model": "MeinaMix",
+    "settings": {
+      "width": 1024,
+      "height": 1024,
+      "steps": 32,
+      "cfg_scale": 8,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/zlbwdz31nx5701lffunoq/IMG_2576.JPG?rlkey=4a6udqaemmgvz0kt4g5tknmhv&st=621xho4n&dl=1"
+  }
+]

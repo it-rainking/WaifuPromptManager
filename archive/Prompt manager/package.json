@@ -1,0 +1,21 @@
+{
+  "name": "prompt-archive-manager",
+  "version": "1.0.0",
+  "description": "Professional AI Prompt Management Tool",
+  "main": "index.html",
+  "scripts": {
+    "build": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "start": "echo 'Starting static site'"
+  },
+  "keywords": ["AI", "prompts", "management", "tool"],
+  "author": "NF",
+  "license": "MIT",
+  "private": true,
+  
+  "dependencies": {
+    "tailwindcss": "^3.4.10",
+    "postcss": "^8.4.41",
+    "autoprefixer": "^10.4.20",
+    "@tailwindcss/line-clamp": "^0.4.4"
+  }
+}

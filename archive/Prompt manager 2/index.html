@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/dropbox/dist/Dropbox-sdk.min.js"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <div class="max-w-xl mx-auto p-4">
+    <h1 class="text-2xl font-bold mb-4">📂 Prompt Manager</h1>
+
+    <!-- Login -->
+    <button id="loginBtn"
+      class="bg-blue-600 text-white px-4 py-2 rounded-lg mb-4 w-full">
+      Connetti a Dropbox
+    </button>
+
+    <!-- Gestione Prompt -->
+    <div id="app" class="hidden">
+      <div class="grid grid-cols-2 gap-2 mb-4">
+        <input id="nameInput" type="text" placeholder="Nome Prompt"
+          class="border rounded-lg px-2 py-1" />
+        <input id="waifuNameInput" type="text" placeholder="Nome Waifu"
+          class="border rounded-lg px-2 py-1" />
+      </div>
+      
+      <textarea id="waifuDescriptionInput" rows="2" placeholder="Descrizione Waifu..."
+        class="w-full border rounded-lg p-2 mb-2"></textarea>
+      
+      <div class="grid grid-cols-2 gap-2 mb-2">
+        <select id="modelInput" class="border rounded-lg px-2 py-1">
+          <option value="MeinaMix">MeinaMix V12</option>
+          <option value="Counterfeit"> Counterfeit v3</option>
+          <option value="AbyssOrange"> Abyss Orange Mix 2</option>
+          <option value="Waifu Diffusion"> Abyss Waifu Diffusion 1.4 / 1.5</option>
+        </select>
+        <input id="imageInput" type="text" placeholder="URL Immagine"
+          class="border rounded-lg px-2 py-1" />
+      </div>
+      
+      <textarea id="positiveInput" rows="3" placeholder="Prompt positivo..."
+        class="w-full border rounded-lg p-2 mb-2"></textarea>
+      
+      <textarea id="negativeInput" rows="2" placeholder="Prompt negativo..."
+        class="w-full border rounded-lg p-2 mb-2"></textarea>
+      
+      <div class="grid grid-cols-4 gap-2 mb-2">
+        <input id="widthInput" type="number" placeholder="Width" value="512"
+          class="border rounded-lg px-2 py-1" />
+        <input id="heightInput" type="number" placeholder="Height" value="768"
+          class="border rounded-lg px-2 py-1" />
+        <input id="stepsInput" type="number" placeholder="Steps" value="20"
+          class="border rounded-lg px-2 py-1" />
+        <input id="cfgScaleInput" type="number" step="0.1" placeholder="CFG" value="7"
+          class="border rounded-lg px-2 py-1" />
+      </div>
+      
+      <button id="saveBtn"
+        class="bg-green-600 text-white px-4 py-2 rounded-lg w-full">
+        ➕ Aggiungi Prompt
+      </button>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">Lista Prompt</h2>
+      <ul id="promptList" class="space-y-2"></ul>
+    </div>
+  </div>
+
+<script>
+  // --- Configurazione
+  const DROPBOX_APP_KEY = "aniwwpacqpkumdd"; // 🔑 cambia con la tua App Key
+  const REDIRECT_URI = "https://waifu-prompt-manager.netlify.app";
+  const FILE_PATH = "/data.json";
+
+  let dbx, dbxAuth;
+
+  // --- STEP 1: Login
+  document.getElementById("loginBtn").onclick = async function () {
+    dbxAuth = new Dropbox.DropboxAuth({ clientId: DROPBOX_APP_KEY });
+    console.log("REDIRECT_URI:", REDIRECT_URI);
+    const authUrl = await dbxAuth.getAuthenticationUrl(REDIRECT_URI);
+    console.log("authUrl:", authUrl);
+    window.location.href = authUrl;
+  };
+
+  // --- STEP 2: Controllo hash dopo login
+  window.onload = async function () {
+    const hash = window.location.hash;
+    if (hash && hash.includes("access_token")) {
+      const params = new URLSearchParams(hash.substring(1));
+      const accessToken = params.get("access_token");
+      if (accessToken) {
+        dbx = new Dropbox.Dropbox({ accessToken });
+        document.getElementById("loginBtn").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        // Rimuovi l'hash dall'URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+        loadPrompts();
+      }
+    }
+  };
+
+  // --- STEP 3: Caricamento prompt
+  async function loadPrompts() {
+    try {
+      const res = await dbx.filesDownload({ path: FILE_PATH });
+      const blob = res.result.fileBlob;
+      const text = await blob.text();
+      window.prompts = JSON.parse(text);
+    } catch (e) {
+      // Se non esiste il file, inizializziamo vuoto
+      window.prompts = [];
+    }
+    renderPrompts();
+  }
+
+  // --- STEP 4: Salvataggio su Dropbox
+  async function savePrompts() {
+    await dbx.filesUpload({
+      path: FILE_PATH,
+      contents: JSON.stringify(window.prompts, null, 2),
+      mode: { ".tag": "overwrite" }
+    });
+  }
+
+  // --- STEP 5: UI Rendering
+  function renderPrompts() {
+    const list = document.getElementById("promptList");
+    list.innerHTML = "";
+    window.prompts.forEach((p, i) => {
+      const li = document.createElement("li");
+      li.className = "bg-white shadow rounded-lg p-4 mb-4";
+      li.innerHTML = `
+        <div class="flex justify-between items-start mb-2">
+          <h3 class="font-bold text-lg">${p.name}</h3>
+          <button class="bg-red-500 text-white px-2 py-1 rounded text-sm"
+            onclick="deletePrompt(${i})">🗑️</button>
+        </div>
+        <p class="text-purple-600 font-medium mb-1">👤 ${p.waifuName}</p>
+        <p class="text-sm text-gray-600 mb-2">${p.waifuDescription}</p>
+        
+        <div class="bg-green-50 p-2 rounded mb-2">
+          <p class="text-xs font-medium text-green-700 mb-1">✅ Positive:</p>
+          <p class="text-xs text-green-800">${p.positive}</p>
+        </div>
+        
+        <div class="bg-red-50 p-2 rounded mb-2">
+          <p class="text-xs font-medium text-red-700 mb-1">❌ Negative:</p>
+          <p class="text-xs text-red-800">${p.negative}</p>
+        </div>
+        
+        <div class="flex justify-between text-xs text-gray-500 mb-2">
+          <span>🎨 ${p.model}</span>
+          <span>📐 ${p.settings.width}x${p.settings.height}</span>
+          <span>🔄 ${p.settings.steps} steps</span>
+          <span>⚙️ CFG ${p.settings.cfg_scale}</span>
+        </div>
+        
+        ${p.image ? `<img src="${p.image}" class="rounded w-full"/>` : ""}
+      `;
+      list.appendChild(li);
+    });
+  }
+
+  // --- STEP 6: Aggiunta / Eliminazione
+  document.getElementById("saveBtn").onclick = async function () {
+    const name = document.getElementById("nameInput").value.trim();
+    const waifuName = document.getElementById("waifuNameInput").value.trim();
+    const waifuDescription = document.getElementById("waifuDescriptionInput").value.trim();
+    const positive = document.getElementById("positiveInput").value.trim();
+    const negative = document.getElementById("negativeInput").value.trim();
+    const model = document.getElementById("modelInput").value;
+    const image = document.getElementById("imageInput").value.trim();
+    
+    const width = parseInt(document.getElementById("widthInput").value) || 512;
+    const height = parseInt(document.getElementById("heightInput").value) || 768;
+    const steps = parseInt(document.getElementById("stepsInput").value) || 20;
+    const cfg_scale = parseFloat(document.getElementById("cfgScaleInput").value) || 7;
+
+    if (!name || !waifuName || !positive) {
+      return alert("Nome, Nome Waifu e Prompt positivo sono obbligatori");
+    }
+
+    const newPrompt = {
+      name,
+      waifuName,
+      waifuDescription,
+      type: "txt2img",
+      positive,
+      negative,
+      model,
+      settings: {
+        width,
+        height,
+        steps,
+        cfg_scale,
+        batch_size: 1,
+        sampler_name: "Euler a"
+      },
+      upscale: {
+        scale: 2,
+        upscaler: "R-ESRGAN 4x+"
+      },
+      image
+    };
+    
+    window.prompts.push(newPrompt);
+    await savePrompts();
+    renderPrompts();
+
+    // pulizia form
+    document.getElementById("nameInput").value = "";
+    document.getElementById("waifuNameInput").value = "";
+    document.getElementById("waifuDescriptionInput").value = "";
+    document.getElementById("positiveInput").value = "";
+    document.getElementById("negativeInput").value = "";
+    document.getElementById("imageInput").value = "";
+    document.getElementById("widthInput").value = "512";
+    document.getElementById("heightInput").value = "768";
+    document.getElementById("stepsInput").value = "20";
+    document.getElementById("cfgScaleInput").value = "7";
+  };
+
+  async function deletePrompt(i) {
+    window.prompts.splice(i, 1);
+    await savePrompts();
+    renderPrompts();
+  }
+</script>
+</body>
+</html>

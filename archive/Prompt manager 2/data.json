@@ -1,0 +1,71 @@
+[
+  {
+    "name": "School Girl (outdoor)",
+    "waifuName": "Sakura",
+    "waifuDescription": "Una ragazza anime con capelli rosa e occhi verdi, vestito da studentessa",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(masterpiece, best quality:1.4), (very sexy waifu character portrait:1.3), beautiful redhead girl with (perfect facial features, very beautiful sexy face:1.2), (dark blue french braid, hair ribbon:1.2), (confident cute smile, sparkling eyes:1.1), (school sports uniform:1.2, athletic wear), (sitting on heels pose, sexy posture:1.1), (curvy figure, big breast, fit athletic body:1.1), (detailed face and nose, anatomically correct:1.2), outdoor sports field background, (natural lighting, golden hour:1.2), (cinematic composition, depth of field:1.1), (vibrant colors, crisp digital art:1.2), by Charlie Bowater, by Atey Ghailan, by Krenz Cushart, anime art style, high resolution illustration, portfolio quality artwork",
+    "negative": "worst quality, low quality, blurry, jpeg artifacts",
+    "model": "animefull-final-pruned",
+    "settings": {
+      "width": 512,
+      "height": 768,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/03wdxdc3c7646dyapf2yf/school-outdoor.jpg?rlkey=vryf7jf6yjaqangtkpssx47pu&st=d77l0ezp&dl=1"
+  },
+  {
+    "name": "School Uniform a 4 zampe",
+    "waifuName": "Sakura",
+    "waifuDescription": "Ragazza con uniforme scolastica in posa a cagnolino",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(perfect facial features, explicit figure, very beautiful face:1.3), (realistic clothes and detailed hair:1.3), ((best quality)), (cinematic lighting:1.2), (very sexy), (NSFW), anatomically correct, anatomically correct limbs, anatomically correct hands, correct details, no logos, no watermarks, (sexy on all fours pose), curvy, Big breasts, ((detailed face and nose:1.2)), sexy clothes, narrow waist, , exercising, sexy school uniform , dark blue french braid, ribbon, hair ribbon, grin, looking to the side, (sidelighting), (illustration, masterpiece, breathtaking illustration), (waifu character portrait, very high resolution, semi-realistic anime art. Intricate and impressive anime artwork with stunningly beautiful composition and style), (crisp vibrant detailed painterly digital art, volumetric lighting, natural lighting, realistic lighting, vibrant colors, crisp oil painting, painterly realism, depth of field, subtle details, vivid, fresh, striking, by chunie, by darkgem, by honovy, by zaush, by anhes, by puinkey, by caraid, by dagasi, by taranfiddler, by atey ghailan, by MilletGustave, by Curbet, Charlie Bowater, lol art), It's an aesthetically pleasing and impressive composition",
+    "negative": "worst quality, low quality, blurry, jpeg artifacts",
+    "model": "animefull-final-pruned",
+    "settings": {
+      "width": 512,
+      "height": 768,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/0ukdv9f0cm7blsunyh2js/school-uniform-a-4-zampe.jpg?rlkey=5qr8myoinffzapgxk8l72ezq7&st=m7nejfe0&dl=1"
+  },
+  {
+    "name": "School Uniform sui talloni",
+    "waifuName": "Sakura",
+    "waifuDescription": "",
+    "type": "txt2img",
+    "category": "SFW",
+    "positive": "(perfect facial features, explicit figure, very beautiful face:1.3), (realistic clothes and detailed hair:1.3), ((best quality)), (cinematic lighting:1.2), (very sexy), (NSFW), anatomically correct, anatomically correct limbs, anatomically correct hands, correct details, no logos, no watermarks, (sexy sitting on heels pose), curvy, Big breasts, redhead, ((detailed face and nose:1.2)), very sexy clothes, narrow waist, exercising, very explicit school uniform , dark blue french braid, ribbon, hair ribbon, grin, looking to the side, (sidelighting), (masterpiece, breathtaking illustration), (waifu character portrait, very high resolution, anime art. Intricate and impressive anime artwork with stunningly beautiful composition and style), (crisp vibrant detailed painterly digital art, volumetric lighting, natural lighting, realistic lighting, vibrant colors, crisp oil painting, painterly realism, depth of field, subtle details, vivid, fresh, striking, by chunie, by darkgem, by honovy, by zaush, by anhes, by puinkey, by caraid, by dagasi, by taranfiddler, by atey ghailan, by MilletGustave, by Curbet, Charlie Bowater, lol art), It's an aesthetically pleasing and impressive composition",
+    "negative": "worst quality, low quality, blurry, jpeg artifacts",
+    "model": "cyberrealistic_v33",
+    "settings": {
+      "width": 512,
+      "height": 768,
+      "steps": 30,
+      "cfg_scale": 7.5,
+      "batch_size": 1,
+      "sampler_name": "Euler a"
+    },
+    "upscale": {
+      "scale": 2,
+      "upscaler": "R-ESRGAN 4x+"
+    },
+    "image": "https://www.dropbox.com/scl/fi/hnmb0h0q77qlz7wf5bhye/school-uniform-sui-talloni.jpg?rlkey=6hpjmn099z8h0l0xabikyk658&st=6l6tl57u&dl=1"
+  }
+]

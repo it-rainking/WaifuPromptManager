@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photo Reviewer — Grid + Caption + Metadata</title>
+  <style>
+  :root{
+    --gap:16px;
+    --card-bg:#ffffff;
+    --border:#e2e8f0;
+    --border-hover:#cbd5e1;
+    --muted:#64748b;
+    --accent:#6366f1;
+    --accent-hover:#4f46e5;
+    --accent-light:#eef2ff;
+    --star:#f59e0b;
+    --star-hover:#ea580c;
+    --success:#10b981;
+    --danger:#ef4444;
+    --danger-hover:#dc2626;
+    --bg-primary:#f8fafc;
+    --bg-secondary:#f1f5f9;
+    --text-primary:#0f172a;
+    --text-secondary:#475569;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.05);
+    --shadow-md:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+    --radius-sm:8px;
+    --radius-md:12px;
+    --radius-lg:16px;
+    --cols:4;
+    --rowH:240px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    margin:0;
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment:fixed;
+    color:var(--text-primary);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+               radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.2), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border-bottom:1px solid rgba(226,232,240,0.6);z-index:10;box-shadow:var(--shadow-sm)}
+  header .inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1600px;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .controls > *{white-space:nowrap}
+  input[type="file"]{padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all 0.2s ease;font-size:13px}
+  input[type="file"]:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+
+  .btn{padding:9px 16px;border:1px solid var(--border);background:linear-gradient(to bottom, #fff 0%, #fafafa 100%);border-radius:var(--radius-sm);cursor:pointer;font-weight:500;font-size:13px;transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);box-shadow:var(--shadow-sm);color:var(--text-primary)}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-hover);background:linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%)}
+  .btn:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+  .btn.primary{border-color:var(--accent);color:#fff;background:linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%)}
+  .btn.primary:hover{background:linear-gradient(135deg, var(--accent-hover) 0%, #4338ca 100%);border-color:var(--accent-hover);box-shadow:var(--shadow-lg);transform:translateY(-2px) scale(1.02)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+  label{display:inline-flex;gap:8px;align-items:center;font-weight:500;font-size:13px;color:var(--text-secondary)}
+  .hint{color:var(--muted);font-size:12px;font-weight:400}
+  .grid{padding:24px;display:grid;grid-template-columns:repeat(var(--cols), minmax(0,1fr));gap:var(--gap);max-width:1600px;margin:0 auto;position:relative;z-index:1}
+  .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column;outline:0;box-shadow:var(--shadow-md);transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);position:relative;backdrop-filter:blur(8px)}
+  .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow-xl);border-color:var(--border-hover)}
+  .card.active{box-shadow:0 0 0 4px var(--accent-light), var(--shadow-xl);border-color:var(--accent);transform:translateY(-4px)}
+
+  .ph{height:var(--rowH);background:linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;position:relative}
+  .ph img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;display:block;cursor:zoom-in;transition:transform 0.3s ease}
+  .card:hover .ph img{transform:scale(1.02)}
+  .select-tick{position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center;box-shadow:var(--shadow-md);transition:all 0.2s ease}
+  .select-tick:hover{background:#fff;box-shadow:var(--shadow-lg)}
+  .meta{padding:16px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);border-top:1px solid rgba(226,232,240,0.5)}
+  .caption{font-weight:600;color:var(--text-primary)}
+  .caption textarea{width:100%;min-height:64px;resize:vertical;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;transition:all 0.2s ease;line-height:1.5}
+  .caption textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .inputs input[type="text"],.inputs input[type="number"]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;transition:all 0.2s ease}
+  .inputs input[type="text"]:focus,.inputs input[type="number"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+  .image-count-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);color:#fff;border-radius:999px;font-size:11px;font-weight:600;box-shadow:var(--shadow-sm);position:absolute;top:10px;right:10px;backdrop-filter:blur(8px)}
+  .row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .flag{display:flex;align-items:center;gap:8px;color:var(--text-primary);font-size:13px}
+  .stars{display:inline-flex;gap:4px;user-select:none;padding:4px}
+  .star{font-size:20px;cursor:pointer;color:#cbd5e1;transition:all 0.2s ease;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.1))}
+  .star:hover{color:var(--star-hover);transform:scale(1.3) rotate(15deg)}
+  .star.active{color:var(--star);transform:scale(1.1);filter:drop-shadow(0 2px 4px rgba(245,158,11,0.4))}
+
+  .footer-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  select, input[type="number"], input[type="checkbox"], input[type="search"]{padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;font-size:13px;transition:all 0.2s ease}
+  select:focus, input[type="number"]:focus, input[type="search"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+  input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:var(--accent)}
+  .empty{padding:60px 40px;text-align:center;color:var(--muted);font-size:15px;background:rgba(255,255,255,0.5);border-radius:var(--radius-lg);backdrop-filter:blur(8px);box-shadow:var(--shadow-md);max-width:500px;margin:40px auto}
+  details summary{cursor:pointer;padding:8px;border-radius:var(--radius-sm);transition:background 0.2s ease}
+  details summary:hover{background:var(--bg-secondary)}
+  .badge{font:12px/1.4 ui-monospace,monospace;color:var(--text-secondary);background:var(--bg-secondary);border:1px solid var(--border);padding:4px 10px;border-radius:var(--radius-sm);font-weight:500;box-shadow:var(--shadow-sm)}
+  .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .pill{padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);transition:all 0.2s ease}
+  .pill:hover{box-shadow:var(--shadow-md);border-color:var(--border-hover)}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(15,23,42,0.92);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);display:none;align-items:center;justify-content:center;z-index:50;opacity:0;transition:opacity 0.3s ease}
+  .lightbox.open{display:flex;animation:fadeIn 0.3s ease forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .lb-inner{max-width:95vw;max-height:90vh;display:flex;flex-direction:column;gap:16px;animation:slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  .lb-img-wrap{display:flex;align-items:center;justify-content:center;max-height:80vh;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-xl)}
+  .lb-img-wrap img{max-width:95vw;max-height:80vh;object-fit:contain;border-radius:var(--radius-lg)}
+  .lb-meta{color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:14px;background:rgba(255,255,255,0.1);padding:12px 16px;border-radius:var(--radius-md);backdrop-filter:blur(8px)}
+  .lb-controls{position:fixed;inset:0;pointer-events:none}
+  .lb-btn{pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);color:#fff;font-size:28px;padding:12px 18px;border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s ease;box-shadow:var(--shadow-lg)}
+  .lb-btn:hover{background:rgba(255,255,255,0.25);transform:translateY(-50%) scale(1.05)}
+  .lb-prev{left:24px}
+  .lb-next{right:24px}
+  .lb-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:none;color:#fff;font-size:24px;padding:10px 14px;border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s ease;box-shadow:var(--shadow-lg)}
+  .lb-close:hover{background:rgba(239,68,68,0.8);transform:scale(1.1)}
+
+  /* Loading overlay */
+  .loading-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);display:none;align-items:center;justify-content:center;z-index:100;opacity:0;transition:opacity 0.3s ease}
+  .loading-overlay.active{display:flex;animation:fadeIn 0.3s ease forwards}
+  .loading-spinner{background:rgba(255,255,255,0.98);padding:32px 40px;border-radius:var(--radius-lg);display:flex;flex-direction:column;gap:16px;align-items:center;box-shadow:var(--shadow-xl);animation:slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+  .spinner{width:48px;height:48px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading-text{font-weight:600;color:var(--text-primary);font-size:15px}
+
+  /* Layout preview */
+  .layout-preview{display:flex;align-items:center;gap:14px}
+  .lp-grid{--lpCols:4;--lpH:160px;display:grid;grid-template-columns:repeat(var(--lpCols), 1fr);gap:8px;background:linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);border:1px solid var(--border);border-radius:var(--radius-md);padding:10px;box-shadow:var(--shadow-sm)}
+  .lp-cell{height:var(--lpH);display:flex;align-items:center;justify-content:center;background:#e2e8f0;border-radius:var(--radius-sm);position:relative;box-shadow:inset 0 2px 4px rgba(0,0,0,0.06)}
+  .lp-rect{background:linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);border-radius:4px;box-shadow:var(--shadow-sm)}
+  .lp-ratio-4-5{width:64%;height:80%}
+  .lp-ratio-3-4{width:75%;height:75%}
+  .lp-ratio-9-16{width:56%;height:85%}
+  .lp-ratio-3-4b{width:75%;height:75%}
+  .toolbar-right{display:flex;gap:10px;align-items:center}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:13px;font-weight:500;box-shadow:var(--shadow-sm)}
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="inner">
+    <div class="controls">
+      <label>📁 Immagini
+        <input id="imagesInput" type="file" multiple accept="image/*,.heic,.heif,.tif,.tiff,.webp,.png,.jpg,.jpeg,.gif,.bmp" aria-label="Carica immagini" />
+      </label>
+      <label>📝 Captions (.txt, una per riga)
+        <input id="captionsInput" type="file" accept=".txt,text/plain" aria-label="Carica file captions" />
+      </label>
+      <span class="hint">Abbinamento per ordine alfabetico dei file ↔ righe del .txt</span>
+    </div>
+
+    <div class="controls toolbar-right">
+      <label>Colonne
+        <input id="cols" type="number" min="1" max="12" value="4" style="width:70px" aria-label="Numero di colonne nella griglia" />
+      </label>
+      <label>Altezza riga
+        <select id="rowHeightPct" aria-label="Percentuale altezza riga">
+          <option value="0.5">50%</option>
+          <option value="0.3">30%</option>
+          <option value="0.1">10%</option>
+        </select>
+        <span class="hint" id="rowHpx" aria-live="polite">(—)</span>
+      </label>
+      <label>Ordina per
+        <select id="sortBy" aria-label="Criterio di ordinamento">
+          <option value="index">Ordine originale</option>
+          <option value="ratingDesc">Voto (alto → basso)</option>
+          <option value="ratingAsc">Voto (basso → alto)</option>
+          <option value="usedFirst">Usate prima</option>
+          <option value="nameAZ">Nome A→Z</option>
+          <option value="nameZA">Nome Z→A</option>
+        </select>
+      </label>
+      <button id="applySort" class="btn" aria-label="Applica ordinamento">Applica</button>
+    </div>
+  </div>
+
+  <!-- Anteprima dinamica layout -->
+  <!--
+  <div class="inner" style="border-top:1px solid var(--border)">
+
+    <div class="layout-preview">
+
+      <div class="hint">Anteprima layout</div>
+
+      <div id="lp" class="lp-grid">
+
+        <div class="lp-cell"><div class="lp-rect lp-ratio-4-5"></div></div>
+
+        <div class="lp-cell"><div class="lp-rect lp-ratio-3-4"></div></div>
+
+        <div class="lp-cell"><div class="lp-rect lp-ratio-9-16"></div></div>
+
+        <div class="lp-cell"><div class="lp-rect lp-ratio-3-4b"></div></div>
+
+      </div>
+
+      <span class="hint">Rappresentazione a rapporti 4:5, 3:4, 9:16, 3:4</span>
+
+    </div>
+
+  </div>
+-->
+  <div class="inner" style="border-top:1px solid var(--border)">
+    <div class="filters">
+      <label>Usata
+        <select id="fUsed" class="pill" aria-label="Filtra per stato utilizzo">
+          <option value="any">Qualsiasi</option>
+          <option value="yes">Solo usate</option>
+          <option value="no">Solo non usate</option>
+        </select>
+      </label>
+      <label>Voto minimo
+        <select id="fMinRating" class="pill" aria-label="Filtra per voto minimo">
+          <option value="0">0+</option><option value="1">1+</option><option value="2">2+</option>
+          <option value="3">3+</option><option value="4">4+</option><option value="5">5</option>
+        </select>
+      </label>
+      <label>Cerca
+        <input id="fQuery" type="search" placeholder="nome, luogo, caption, file…" class="pill" style="min-width:260px" aria-label="Cerca in tutti i campi" />
+      </label>
+      <label class="pill" style="gap:6px">
+        <input id="fSelectedOnly" type="checkbox" aria-label="Mostra solo selezionate" /> Solo selezionate
+      </label>
+      <button id="applyFilters" class="btn" aria-label="Applica filtri">Filtra</button>
+      <button id="resetFilters" class="btn" aria-label="Resetta filtri">Reset</button>
+      <span class="chip" aria-live="polite">Selezionate: <strong id="selCount">0</strong></span>
+      <button id="selectVisible" class="btn" aria-label="Seleziona tutte le immagini visibili">Seleziona visibili</button>
+      <button id="selectNone" class="btn" aria-label="Deseleziona tutte">Nessuna</button>
+      <button id="exportSelectedBtn" class="btn" aria-label="Esporta selezione in JSON">⬇️ Esporta selezione (JSON)</button>
+      <button id="exportPreviewBtn" class="btn primary" aria-label="Esporta anteprima HTML">🖼️ Esporta anteprima (HTML)</button>
+    </div>
+  </div>
+
+  <div class="inner" style="border-top:1px solid var(--border)">
+
+    <div class="footer-bar">
+
+      <strong>Stato:</strong>
+
+      <span id="status" class="badge" role="status" aria-live="polite">in attesa di file…</span>
+
+      <details>
+
+        <summary>Compatibilità & note</summary>
+
+        <div class="hint">
+
+          <ul>
+
+            <li>File API: <span id="chkFile" class="badge">…</span></li>
+
+            <li>LocalStorage: <span id="chkLS" class="badge">…</span></li>
+
+            <li>File System Access API: <span id="chkFSA" class="badge">…</span></li>
+
+          </ul>
+
+          <p>JSON export/import per backup e integrazioni su backend.</p>
+
+        </div>
+
+      </details>
+
+      <div style="margin-left:auto"></div>
+
+      <button id="openProjectBtn" class="btn">📂 Apri progetto…</button>
+
+      <button id="saveProjectBtn" class="btn">💾 Salva su file</button>
+
+      <button id="exportBtn" class="btn">⬇️ Esporta TUTTO (JSON)</button>
+
+      <label class="btn">
+
+        ⬆️ Importa JSON
+
+        <input id="importJson" type="file" accept="application/json" style="display:none" />
+
+      </label>
+
+      <button id="clearBtn" class="btn">🧹 Pulisci dati</button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<main id="app">
+
+  <div id="grid" class="grid"></div>
+
+  <div id="empty" class="empty">Carica immagini e captions per iniziare.</div>
+
+</main>
+
+<!-- LIGHTBOX -->
+
+<div id="lightbox" class="lightbox" aria-modal="true" role="dialog" aria-label="Visualizzazione immagine a schermo intero">
+
+  <div class="lb-controls">
+
+    <button class="lb-btn lb-prev" title="Precedente (Freccia sinistra)" aria-label="Immagine precedente">⟨</button>
+
+    <button class="lb-btn lb-next" title="Successiva (Freccia destra)" aria-label="Immagine successiva">⟩</button>
+
+    <button class="lb-close" title="Chiudi (Esc)" aria-label="Chiudi lightbox">✕</button>
+
+  </div>
+
+  <div class="lb-inner">
+
+    <div class="lb-img-wrap"><img id="lbImg" alt="" /></div>
+
+    <div class="lb-meta">
+
+      <div><span id="lbName" class="badge"></span></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+
+        <span id="lbCaption" class="badge"></span>
+
+        <span id="lbInfo" class="badge"></span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* ======================== Stato / Config ======================== */
+const state = {
+  items: [], // {id,name,file,url,caption,meta:{name,place,used,rating,captionOverride,selected,imageCount}, index, dim:{w,h}}
+  sortBy: readLS('pr.sortBy','index'),
+  cols: parseInt(readLS('pr.cols','4'),10),
+  rowPct: parseFloat(readLS('pr.rowPct','0.5')),
+  baseMaxH: 480,
+  filters: {
+    used: readLS('pr.f.used','any'),
+    minRating: parseInt(readLS('pr.f.minRating','0'),10),
+    q: readLS('pr.f.q',''),
+    selectedOnly: readLS('pr.f.selectedOnly','0')==='1'
+  },
+  ns: 'photoReviewer:v1',
+  lbIndex: -1,
+  activeId: null,
+  fileHandle: null,
+  autosaveTimer: null
+};
+function readLS(k, def){ try{ const v=localStorage.getItem(k); return v===null?def:v; }catch(e){ return def; } }
+function writeLS(k,v){ try{ localStorage.setItem(k, typeof v==='string'?v:String(v)); }catch(e){} }
+
+/* Checks */
+(function checks(){
+  document.getElementById('chkFile').textContent = (window.File && window.FileReader) ? 'OK' : 'MANCANTE';
+  try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); document.getElementById('chkLS').textContent='OK'; }
+  catch(e){ document.getElementById('chkLS').textContent='DISABILITATO'; }
+  document.getElementById('chkFSA').textContent = ('showSaveFilePicker' in window) ? 'OK' : 'NON DISPONIBILE';
+})();
+
+/* DOM refs */
+const $grid = document.getElementById('grid');
+const $empty = document.getElementById('empty');
+const $status = document.getElementById('status');
+const $imagesInput = document.getElementById('imagesInput');
+const $captionsInput = document.getElementById('captionsInput');
+const $sortBy = document.getElementById('sortBy');
+const $applySort = document.getElementById('applySort');
+const $cols = document.getElementById('cols');
+const $rowHeightPct = document.getElementById('rowHeightPct');
+const $rowHpx = document.getElementById('rowHpx');
+const $exportBtn = document.getElementById('exportBtn');
+const $exportSelectedBtn = document.getElementById('exportSelectedBtn');
+const $exportPreviewBtn = document.getElementById('exportPreviewBtn');
+const $importJson = document.getElementById('importJson');
+const $clearBtn = document.getElementById('clearBtn');
+const $fUsed = document.getElementById('fUsed');
+const $fMinRating = document.getElementById('fMinRating');
+const $fQuery = document.getElementById('fQuery');
+const $applyFilters = document.getElementById('applyFilters');
+const $resetFilters = document.getElementById('resetFilters');
+const $fSelectedOnly = document.getElementById('fSelectedOnly');
+const $selCount = document.getElementById('selCount');
+const $selectVisible = document.getElementById('selectVisible');
+const $selectNone = document.getElementById('selectNone');
+const $lp = document.getElementById('lp');
+const $openProjectBtn = document.getElementById('openProjectBtn');
+const $saveProjectBtn = document.getElementById('saveProjectBtn');
+
+/* init UI */
+
+$sortBy.value = state.sortBy;
+
+$cols.value = state.cols;
+
+document.documentElement.style.setProperty('--cols', state.cols);
+
+$rowHeightPct.value = String(state.rowPct);
+
+$fUsed.value = state.filters.used;
+
+$fMinRating.value = state.filters.minRating;
+
+$fQuery.value = state.filters.q;
+
+$fSelectedOnly.checked = state.filters.selectedOnly;
+
+updateRowHeight();
+
+updateLayoutPreview();
+
+/* Files */
+
+let loadedImages = [];
+
+let captions = [];
+
+/* File validation constants */
+const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+const MAX_CAPTION_SIZE = 5 * 1024 * 1024; // 5MB
+const VALID_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/bmp', 'image/tiff', 'image/heic', 'image/heif'];
+
+$imagesInput.addEventListener('change', async (e)=>{
+
+  try {
+    const files = Array.from(e.target.files || []);
+
+    // Validate files
+    const invalidFiles = files.filter(f => {
+      if(f.size > MAX_FILE_SIZE) return true;
+      // Check type if available (some formats like HEIC may not have mime type)
+      if(f.type && !VALID_IMAGE_TYPES.includes(f.type)) return true;
+      return false;
+    });
+
+    if(invalidFiles.length > 0){
+      const names = invalidFiles.map(f => `${f.name} (${(f.size/1024/1024).toFixed(1)}MB)`).join(', ');
+      alert(`File non validi o troppo grandi (max 50MB):\n${names}`);
+      loadedImages = files.filter(f => !invalidFiles.includes(f));
+    } else {
+      loadedImages = files;
+    }
+
+    await tryBuild();
+  } catch(err) {
+    console.error('Errore caricamento immagini:', err);
+    setStatus('Errore durante il caricamento delle immagini: ' + err.message);
+  }
+
+});
+
+$captionsInput.addEventListener('change', async (e)=>{
+
+  try {
+    const file = e.target.files?.[0];
+
+    if(file && file.size > MAX_CAPTION_SIZE){
+      alert(`File caption troppo grande (max 5MB): ${(file.size/1024/1024).toFixed(1)}MB`);
+      captions = [];
+      return;
+    }
+
+    captions = file ? await readTxtLines(file) : [];
+    await tryBuild();
+  } catch(err) {
+    console.error('Errore caricamento captions:', err);
+    setStatus('Errore durante il caricamento delle captions: ' + err.message);
+  }
+
+});
+
+async function tryBuild(){
+
+  if(!loadedImages.length || !captions.length){
+
+    setStatus('Seleziona sia immagini che file .txt di captions.');
+
+    return;
+
+  }
+
+  loadedImages.sort((a,b)=> a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+
+  const n = Math.min(loadedImages.length, captions.length);
+
+  // Cleanup old URLs to prevent memory leak
+  state.items.forEach(it => {
+    if(it.url) URL.revokeObjectURL(it.url);
+  });
+
+  const items = [];
+
+  for(let i=0;i<n;i++){
+
+    const file = loadedImages[i];
+
+    const id = makeId(file);
+
+    const saved = loadMeta(id);
+
+    const savedCaption = saved?.captionOverride ?? null;
+
+    items.push({
+
+      id,
+
+      name: file.name,
+
+      file,
+
+      url: URL.createObjectURL(file),
+
+      caption: savedCaption !== null ? savedCaption : (captions[i]||'').trim(),
+
+      meta: {...{name:'',place:'',used:false,rating:0,captionOverride:null,selected:false,imageCount:1}, ...(saved||{})},
+
+      index: i,
+
+      dim: {w:null,h:null}
+
+    });
+
+  }
+
+  state.items = items;
+
+  setStatus(`Caricate ${items.length} immagini + captions. Misuro dimensioni…`);
+
+  await measureAll();
+
+  recomputeBaseMaxH();
+
+  updateRowHeight();
+
+  setStatus(`Pronte ${items.length} immagini. Altezza riga ≈ ${Math.round(state.baseMaxH*state.rowPct)} px.`);
+
+  render();
+
+}
+
+/* Readers / ids */
+
+function readTxtLines(file){
+
+  return new Promise((res,rej)=>{
+
+    const fr = new FileReader();
+
+    fr.onload = () => {
+
+      const text = (fr.result||'').toString().replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+
+      res(text.split('\n'));
+
+    };
+
+    fr.onerror = rej;
+
+    fr.readAsText(file,'utf-8');
+
+  });
+
+}
+
+/* Sanitized ID generation to prevent XSS */
+function makeId(file){
+  const safeName = file.name.replace(/[^\w\s.-]/g, '_');
+  return `${safeName}__${file.size}__${file.lastModified}`;
+}
+
+/* Measure */
+
+async function measureAll(){
+
+  await Promise.all(state.items.map(it => new Promise((resolve)=>{
+
+    const img = new Image();
+
+    img.onload = ()=>{ it.dim = {w: img.naturalWidth||0, h: img.naturalHeight||0}; resolve(); };
+
+    img.onerror = ()=>{ it.dim = {w:0,h:0}; resolve(); };
+
+    img.src = it.url;
+
+  })));
+
+}
+
+function recomputeBaseMaxH(){
+
+  const hs = state.items.map(it=> it.dim?.h||0).filter(h=>h>0);
+
+  state.baseMaxH = hs.length ? Math.max(...hs) : 480;
+
+}
+
+/* Persistence (LocalStorage per item) */
+
+function saveMeta(id, meta){ try{ localStorage.setItem(`${state.ns}:${id}`, JSON.stringify(meta)); scheduleAutosave(); }catch(e){} }
+
+function loadMeta(id){ try{ const s = localStorage.getItem(`${state.ns}:${id}`); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
+
+/* Project serialization */
+
+function serialize(onlySelected){
+
+  return {
+
+    _schema:'photoReviewer.v1',
+
+    _when:new Date().toISOString(),
+
+    cols: state.cols,
+
+    sortBy: state.sortBy,
+
+    rowPct: state.rowPct,
+
+    filters: state.filters,
+
+    items: state.items
+
+      .filter(it=> !onlySelected || !!it.meta.selected)
+
+      .map(it=>({ id:it.id, name:it.name, caption:it.caption, meta:it.meta, index:it.index, dim:it.dim }))
+
+  };
+
+}
+
+function downloadJSON(obj, name){
+
+  const blob = new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+
+  const a = document.createElement('a');
+
+  a.href = URL.createObjectURL(blob);
+
+  a.download = name;
+
+  a.click();
+
+  URL.revokeObjectURL(a.href);
+
+}
+
+/* Export JSON / Import */
+
+function exportAll(){ downloadJSON(serialize(false), `photo-review-all-${ts()}.json`); }
+
+function exportSelected(){ downloadJSON(serialize(true), `photo-review-selected-${ts()}.json`); }
+
+function importAll(file){
+
+  const fr = new FileReader();
+
+  fr.onload = async ()=>{
+
+    try{
+
+      const data = JSON.parse(fr.result.toString());
+
+      if(data._schema!=='photoReviewer.v1') throw new Error('Schema non valido');
+
+      state.cols = data.cols || state.cols;
+
+      state.sortBy = data.sortBy || state.sortBy;
+
+      state.rowPct = data.rowPct || state.rowPct;
+
+      state.filters = {...state.filters, ...(data.filters||{})};
+
+      writeLS('pr.cols', String(state.cols));
+
+      writeLS('pr.sortBy', state.sortBy);
+
+      writeLS('pr.rowPct', String(state.rowPct));
+
+      writeLS('pr.f.used', state.filters.used);
+
+      writeLS('pr.f.minRating', String(state.filters.minRating));
+
+      writeLS('pr.f.q', state.filters.q||'');
+
+      writeLS('pr.f.selectedOnly', state.filters.selectedOnly ? '1' : '0');
+
+      (data.items||[]).forEach(x=>{ if(x.id && x.meta) saveMeta(x.id, x.meta); });
+
+      $cols.value = state.cols; $sortBy.value = state.sortBy; $rowHeightPct.value = String(state.rowPct);
+
+      $fUsed.value = state.filters.used; $fMinRating.value = state.filters.minRating; $fQuery.value = state.filters.q||''; $fSelectedOnly.checked = !!state.filters.selectedOnly;
+
+      await measureAll(); recomputeBaseMaxH(); updateRowHeight(); updateLayoutPreview();
+
+      setStatus('Import completato.'); render();
+
+    }catch(err){ alert('Import fallito: '+err.message); }
+
+  };
+
+  fr.readAsText(file,'utf-8');
+
+}
+
+/* Export Preview (HTML static con immagini embed) */
+
+async function exportPreviewHTML(){
+
+  const items = state.items.filter(it=> it.meta.selected);
+
+  if(!items.length){ alert('Nessuna foto selezionata.'); return; }
+
+  // converti File -> dataURL
+
+  const rows = [];
+
+  for(const it of items){
+
+    const dataUrl = await fileToDataURL(it.file);
+
+    rows.push({
+
+      name: it.name,
+
+      caption: it.caption || '',
+
+      who: it.meta?.name || '',
+
+      place: it.meta?.place || '',
+
+      rating: it.meta?.rating || 0,
+
+      used: !!it.meta?.used,
+
+      imageCount: it.meta?.imageCount || 1,
+
+      dataUrl
+
+    });
+
+  }
+
+  const html = buildPreviewHTML(rows);
+
+  const blob = new Blob([html], {type:'text/html'});
+
+  const a = document.createElement('a');
+
+  a.href = URL.createObjectURL(blob);
+
+  a.download = `preview-selected-${ts()}.html`;
+
+  a.click();
+
+  URL.revokeObjectURL(a.href);
+
+}
+
+function buildPreviewHTML(rows){
+
+  return `<!doctype html>
+
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Anteprima selezione</title>
+
+<style>
+
+  :root{--gap:14px;--border:#e5e7eb;--muted:#6b7280}
+
+  body{margin:0;padding:20px;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff;color:#111}
+
+  h1{font:size:18px;margin:0 0 14px}
+
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+
+  .card{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+
+  .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#f5f7f9}
+
+  .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+
+  .meta{padding:10px}
+
+  .cap{font-weight:600;margin-bottom:6px}
+
+  .small{color:var(--muted);font-size:12px}
+
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  @media (max-width:540px){.grid{grid-template-columns:1fr}}
+
+</style>
+
+</head><body>
+
+<h1>Anteprima selezione (${rows.length})</h1>
+
+<div class="grid">
+
+${rows.map(r=>`
+
+  <div class="card">
+
+    <div class="ph"><img src="${r.dataUrl}" alt="${escapeHTML(r.caption)}"></div>
+
+    <div class="meta">
+
+      <div class="cap">${escapeHTML(r.caption)}</div>
+
+      <div class="small">${escapeHTML(r.who)} ${r.place?'• '+escapeHTML(r.place):''} ${r.rating?('• ★'.repeat(r.rating)):''} ${r.used?'• usata':''} ${r.imageCount>1?'• 📸 '+r.imageCount+' img':''}</div>
+
+      <div class="small">${escapeHTML(r.name)}</div>
+
+    </div>
+
+  </div>
+
+`).join('')}
+
+</div>
+
+</body></html>`;
+
+}
+
+/* Unified HTML escaping function - prevents XSS */
+function escapeHTML(s){
+  return String(s||'').replace(/[&<>"']/g, m=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#039;'
+  }[m]));
+}
+
+function fileToDataURL(file){ return new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=rej; fr.readAsDataURL(file); }); }
+
+/* File System Access API: Apri/Salva/Autosave */
+
+$openProjectBtn.addEventListener('click', openProjectFile);
+
+$saveProjectBtn.addEventListener('click', saveProjectFile);
+
+async function openProjectFile(){
+
+  if(!('showOpenFilePicker' in window)){ alert('File System Access API non disponibile nel browser. Usa Importa/Esporta JSON.'); return; }
+
+  try{
+
+    const [handle] = await showOpenFilePicker({types:[{description:'Photo Reviewer JSON', accept:{'application/json':['.json']}}]});
+
+    state.fileHandle = handle;
+
+    const file = await handle.getFile();
+
+    importAll(file);
+
+    setStatus(`Progetto aperto: ${file.name}`);
+
+  }catch(e){ /* cancellato */ }
+
+}
+
+async function saveProjectFile(){
+
+  if(!('showSaveFilePicker' in window)){ exportAll(); return; }
+
+  try{
+
+    if(!state.fileHandle){
+
+      state.fileHandle = await showSaveFilePicker({
+
+        suggestedName: `photo-review-${ts()}.json`,
+
+        types:[{description:'Photo Reviewer JSON', accept:{'application/json':['.json']}}]
+
+      });
+
+    }
+
+    await writeHandleJSON(state.fileHandle, serialize(false));
+
+    setStatus('Progetto salvato su file.');
+
+  }catch(e){ console.warn(e); }
+
+}
+
+async function writeHandleJSON(handle, obj){
+
+  const writable = await handle.createWritable();
+
+  await writable.write(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+
+  await writable.close();
+
+}
+
+function scheduleAutosave(){
+
+  if(!state.fileHandle) return; // autosave solo se c'è un file aperto/salvato
+
+  clearTimeout(state.autosaveTimer);
+
+  state.autosaveTimer = setTimeout(()=> writeHandleJSON(state.fileHandle, serialize(false)).catch(()=>{}), 500);
+
+}
+
+/* Filters & rendering */
+
+function setStatus(msg){ $status.textContent = msg; }
+
+function applyFilters(list){
+
+  const used = state.filters.used;
+
+  const minR = state.filters.minRating;
+
+  const q = (state.filters.q||'').toLowerCase().trim();
+
+  const selOnly = state.filters.selectedOnly;
+
+  return list.filter(it=>{
+
+    if(used==='yes' && !it.meta?.used) return false;
+
+    if(used==='no' && it.meta?.used) return false;
+
+    if(selOnly && !it.meta?.selected) return false;
+
+    if((it.meta?.rating||0) < minR) return false;
+
+    if(q){
+
+      const hay = [it.meta?.name||'', it.meta?.place||'', it.caption||'', it.name||''].join(' ').toLowerCase();
+
+      if(!hay.includes(q)) return false;
+
+    }
+
+    return true;
+
+  });
+
+}
+
+function sortList(list){
+
+  switch(state.sortBy){
+
+    case 'ratingDesc': list.sort((a,b)=> (b.meta?.rating||0) - (a.meta?.rating||0)); break;
+
+    case 'ratingAsc':  list.sort((a,b)=> (a.meta?.rating||0) - (b.meta?.rating||0)); break;
+
+    case 'usedFirst':  list.sort((a,b)=> Number(b.meta?.used||0) - Number(a.meta?.used||0)); break;
+
+    case 'nameAZ':     list.sort((a,b)=> (a.meta?.name||'').localeCompare(b.meta?.name||'')); break;
+
+    case 'nameZA':     list.sort((a,b)=> (b.meta?.name||'').localeCompare(a.meta?.name||'')); break;
+
+    case 'index':
+
+    default:           list.sort((a,b)=> a.index - b.index);
+
+  }
+
+}
+
+function render(){
+
+  if(!state.items.length){
+
+    $grid.innerHTML = '';
+
+    $empty.style.display = 'block';
+
+    updateSelCount();
+
+    return;
+
+  }
+
+  $empty.style.display = 'none';
+
+  let list = applyFilters([...state.items]);
+
+  sortList(list);
+
+  document.documentElement.style.setProperty('--cols', state.cols);
+
+  document.documentElement.style.setProperty('--rowH', Math.max(60, Math.round(state.baseMaxH*state.rowPct)) + 'px');
+
+  $grid.innerHTML = '';
+
+  list.forEach((it)=>{
+
+    const card = document.createElement('div');
+
+    card.className='card';
+
+    if(it.id===state.activeId) card.classList.add('active');
+
+    card.tabIndex = 0; // focusable per tasti rapidi
+
+    card.dataset.id = it.id;
+
+    card.innerHTML = `
+
+      <div class="ph" data-id="${it.id}">
+
+        <img src="${it.url}" alt="${escapeAttr(it.name)}" loading="lazy" />
+
+        <label class="select-tick"><input type="checkbox" ${it.meta.selected?'checked':''} /> Seleziona</label>
+
+        <div class="image-count-badge" title="Numero di immagini disponibili">
+          📸 <span class="img-count-val">${it.meta.imageCount||1}</span>
+        </div>
+
+      </div>
+
+      <div class="meta">
+
+        <div class="caption">
+
+          <textarea placeholder="Caption…" data-k="caption">${escapeHtml(it.caption||'')}</textarea>
+
+        </div>
+
+        <div class="inputs">
+
+          <input type="text" placeholder="Nome" value="${escapeAttr(it.meta.name||'')}" data-k="name" />
+
+          <input type="text" placeholder="Luogo" value="${escapeAttr(it.meta.place||'')}" data-k="place" />
+
+        </div>
+
+        <div class="inputs">
+
+          <input type="number" min="1" max="999" placeholder="N° immagini" value="${it.meta.imageCount||1}" data-k="imageCount" title="Numero di immagini disponibili per questa caption" />
+
+          <span style="display:flex;align-items:center;color:var(--muted);font-size:12px;padding:0 8px;">immagini disponibili</span>
+
+        </div>
+
+        <div class="row">
+
+          <label class="flag"><input type="checkbox" ${it.meta.used ? 'checked':''} data-k="used" aria-label="Segna come usata" /> Usata</label>
+
+          <div class="stars" role="radiogroup" aria-label="Voto da 1 a 5 stelle" tabindex="0">${renderStars(it.meta.rating||0)}</div>
+
+        </div>
+
+        <div class="row">
+
+          <span class="hint" title="${escapeAttr(it.name)}">${truncate(it.name,36)}</span>
+
+          <span class="hint">Voto: <span class="rval">${it.meta.rating||0}</span>/5</span>
+
+        </div>
+
+      </div>
+
+    `;
+
+    // Active card (click/focus)
+
+    card.addEventListener('click', ()=> setActive(it.id));
+
+    card.addEventListener('focusin', ()=> setActive(it.id));
+
+    // Selection checkbox
+
+    const selBox = card.querySelector('.select-tick input[type="checkbox"]');
+
+    selBox.addEventListener('change', e=>{
+
+      it.meta.selected = !!e.target.checked;
+
+      updateMeta(it, 'selected', it.meta.selected);
+
+      updateSelCount();
+
+    });
+
+    // Image click -> lightbox
+
+    const imgEl = card.querySelector('.ph img');
+
+    imgEl.addEventListener('click', (ev)=>{
+
+      ev.stopPropagation();
+
+      const idx = state.items.findIndex(x=> x.id===it.id);
+
+      openLightbox(idx);
+
+    });
+
+    // Inputs
+
+    const [captionTA] = card.querySelectorAll('textarea');
+
+    const [nameInput, placeInput] = card.querySelectorAll('input[type="text"]');
+
+    const imageCountInput = card.querySelector('input[type="number"][data-k="imageCount"]');
+
+    const usedInput = card.querySelector('input[type="checkbox"][data-k="used"]');
+
+    const starsEl = card.querySelector('.stars');
+
+    const imgCountBadge = card.querySelector('.img-count-val');
+
+    captionTA.addEventListener('input', debounce(e=>{
+
+      const val = e.target.value;
+
+      it.caption = val;
+
+      updateMeta(it, 'captionOverride', val);
+
+    }, 500));
+
+    nameInput.addEventListener('input', debounce(e=> updateMeta(it, 'name', e.target.value), 500));
+
+    placeInput.addEventListener('input', debounce(e=> updateMeta(it, 'place', e.target.value), 500));
+
+    imageCountInput.addEventListener('input', debounce(e=> {
+      const val = Math.max(1, Math.min(999, parseInt(e.target.value) || 1));
+      updateMeta(it, 'imageCount', val);
+      if(imgCountBadge) imgCountBadge.textContent = val;
+    }, 500));
+
+    usedInput.addEventListener('change', e=> updateMeta(it, 'used', !!e.target.checked));
+
+    starsEl.addEventListener('click', e=>{
+
+      const s = e.target.closest('.star');
+
+      if(!s) return;
+
+      const val = Number(s.dataset.v||0);
+
+      updateMeta(it, 'rating', val);
+
+      starsEl.innerHTML = renderStars(val);
+
+      card.querySelector('.rval').textContent = String(val);
+
+    });
+
+    $grid.appendChild(card);
+
+  });
+
+  updateSelCount();
+
+}
+
+function setActive(id){
+
+  state.activeId = id;
+
+  [...document.querySelectorAll('.card')].forEach(el=>{
+
+    el.classList.toggle('active', el.dataset.id===id);
+
+  });
+
+}
+
+/* Lightbox */
+
+const $lb = document.getElementById('lightbox');
+
+const $lbImg = document.getElementById('lbImg');
+
+const $lbName = document.getElementById('lbName');
+
+const $lbCaption = document.getElementById('lbCaption');
+
+const $lbInfo = document.getElementById('lbInfo');
+
+const $lbPrev = document.querySelector('.lb-prev');
+
+const $lbNext = document.querySelector('.lb-next');
+
+const $lbClose = document.querySelector('.lb-close');
+
+/* Focus trap elements for lightbox */
+let focusTrapElements = [];
+let previousFocus = null;
+
+function openLightbox(idx){
+
+  if(idx<0 || idx>=state.items.length) return;
+
+  state.lbIndex = idx;
+
+  updateLightbox();
+
+  $lb.classList.add('open');
+
+  // Store previous focus and setup focus trap
+  previousFocus = document.activeElement;
+  focusTrapElements = Array.from($lb.querySelectorAll('button, [tabindex="0"]'));
+  if(focusTrapElements.length > 0) focusTrapElements[0].focus();
+
+}
+
+function closeLightbox(){
+  state.lbIndex=-1;
+  $lb.classList.remove('open');
+  // Restore focus
+  if(previousFocus) previousFocus.focus();
+  previousFocus = null;
+}
+
+function updateLightbox(){
+
+  const it = state.items[state.lbIndex];
+
+  if(!it) return;
+
+  $lbImg.src = it.url;
+
+  $lbName.textContent = it.name;
+
+  $lbCaption.textContent = it.caption || '';
+
+  const wh = it.dim?.w && it.dim?.h ? `${it.dim.w}×${it.dim.h}` : '';
+
+  $lbInfo.textContent = [it.meta?.name||'', it.meta?.place||'', wh].filter(Boolean).join(' • ');
+
+}
+
+$lbPrev.addEventListener('click', ()=>{ if(state.lbIndex>0){ state.lbIndex--; updateLightbox(); } });
+
+$lbNext.addEventListener('click', ()=>{ if(state.lbIndex<state.items.length-1){ state.lbIndex++; updateLightbox(); } });
+
+$lbClose.addEventListener('click', closeLightbox);
+
+$lb.addEventListener('click', e=>{ if(e.target===$lb) closeLightbox(); });
+
+/* Keyboard shortcuts */
+
+window.addEventListener('keydown', (e)=>{
+
+  // if lightbox open
+
+  if($lb.classList.contains('open')){
+
+    // Focus trap: Tab navigation
+    if(e.key === 'Tab'){
+      e.preventDefault();
+      const currentIndex = focusTrapElements.indexOf(document.activeElement);
+      const nextIndex = e.shiftKey
+        ? (currentIndex - 1 + focusTrapElements.length) % focusTrapElements.length
+        : (currentIndex + 1) % focusTrapElements.length;
+      if(focusTrapElements[nextIndex]) focusTrapElements[nextIndex].focus();
+      return;
+    }
+
+    if(e.key==='Escape'){ closeLightbox(); return; }
+
+    if(e.key==='ArrowLeft'){ e.preventDefault(); $lbPrev.click(); return; }
+
+    if(e.key==='ArrowRight'){ e.preventDefault(); $lbNext.click(); return; }
+
+    if(/^[1-5]$/.test(e.key)){ // rating in lightbox
+
+      const it = state.items[state.lbIndex]; if(!it) return;
+
+      it.meta.rating = Number(e.key); saveMeta(it.id, it.meta); render(); updateLightbox();
+
+      return;
+
+    }
+
+    if(e.key.toLowerCase()==='u'){ const it = state.items[state.lbIndex]; it.meta.used=!it.meta.used; saveMeta(it.id,it.meta); render(); updateLightbox(); return; }
+
+    if(e.key.toLowerCase()==='s'){ const it = state.items[state.lbIndex]; it.meta.selected=!it.meta.selected; saveMeta(it.id,it.meta); render(); updateSelCount(); return; }
+
+    return;
+
+  }
+
+  // global shortcuts (grid context)
+
+  const active = state.items.find(x=> x.id===state.activeId);
+
+  if(e.key==='Escape'){ state.activeId=null; setActive(null); return; }
+
+  if(e.key.toLowerCase()==='f'){ e.preventDefault(); document.getElementById('fQuery').focus(); return; }
+
+  if(e.key.toLowerCase()==='a'){ e.preventDefault(); const vis=applyFilters([...state.items]); vis.forEach(it=>{ it.meta.selected=true; saveMeta(it.id,it.meta); }); render(); return; }
+
+  if(e.key.toLowerCase()==='n'){ e.preventDefault(); state.items.forEach(it=>{ if(it.meta.selected){ it.meta.selected=false; saveMeta(it.id,it.meta);} }); render(); return; }
+
+  if(/^[1-5]$/.test(e.key) && active){ active.meta.rating = Number(e.key); saveMeta(active.id,active.meta); render(); return; }
+
+  if(e.key.toLowerCase()==='u' && active){ active.meta.used=!active.meta.used; saveMeta(active.id,active.meta); render(); return; }
+
+  if(e.key.toLowerCase()==='s' && active){ active.meta.selected=!active.meta.selected; saveMeta(active.id,active.meta); render(); return; }
+
+});
+
+/* Helpers */
+
+function renderStars(val){ return Array.from({length:5}, (_,i)=> `<span class="star ${i+1<=val?'active':''}" data-v="${i+1}" title="${i+1}">★</span>`).join(''); }
+
+function updateMeta(it, key, value){ it.meta = {...(it.meta||{}), [key]: value}; saveMeta(it.id, it.meta); }
+
+/* Alias for compatibility */
+const escapeHtml = escapeHTML;
+
+function escapeAttr(s){ return escapeHTML(s); }
+
+function truncate(s,n){ s=String(s||''); return s.length>n ? s.slice(0,n-1)+'…' : s; }
+
+function ts(){ return new Date().toISOString().slice(0,19).replace(/[:T]/g,'-'); }
+
+/* Debounce utility for performance optimization */
+function debounce(fn, delay=300){
+  let timer;
+  return function(...args){
+    clearTimeout(timer);
+    timer = setTimeout(()=> fn.apply(this, args), delay);
+  };
+}
+
+/* Events */
+
+document.getElementById('applySort').addEventListener('click', ()=>{
+
+  state.sortBy = $sortBy.value;
+
+  writeLS('pr.sortBy', state.sortBy);
+
+  render();
+
+});
+
+$cols.addEventListener('input', ()=>{
+
+  let v = parseInt($cols.value||'4',10);
+
+  if(isNaN(v) || v<1) v=1;
+
+  if(v>12) v=12;
+
+  state.cols = v;
+
+  writeLS('pr.cols', String(v));
+
+  document.documentElement.style.setProperty('--cols', v);
+
+  updateLayoutPreview();
+
+  render();
+
+});
+
+$rowHeightPct.addEventListener('change', ()=>{
+
+  state.rowPct = parseFloat($rowHeightPct.value);
+
+  writeLS('pr.rowPct', String(state.rowPct));
+
+  updateRowHeight();
+
+  updateLayoutPreview();
+
+  render();
+
+});
+
+$exportBtn.addEventListener('click', exportAll);
+
+$exportSelectedBtn.addEventListener('click', exportSelected);
+
+$exportPreviewBtn.addEventListener('click', exportPreviewHTML);
+
+$importJson.addEventListener('change', (e)=>{ const f = e.target.files?.[0]; if(f) importAll(f); });
+
+$clearBtn.addEventListener('click', ()=>{
+
+  if(!confirm('Questo rimuove i metadati salvati in LocalStorage per questi file. Continuare?')) return;
+
+  // Cleanup URLs and localStorage
+  state.items.forEach(it=> {
+    if(it.url) URL.revokeObjectURL(it.url);
+    localStorage.removeItem(`${state.ns}:${it.id}`);
+  });
+
+  state.items = [];
+
+  setStatus('Dati locali puliti.');
+
+  render();
+
+});
+
+$applyFilters.addEventListener('click', ()=>{
+
+  state.filters.used = $fUsed.value;
+
+  state.filters.minRating = parseInt($fMinRating.value,10);
+
+  state.filters.q = $fQuery.value;
+
+  state.filters.selectedOnly = !!$fSelectedOnly.checked;
+
+  writeLS('pr.f.used', state.filters.used);
+
+  writeLS('pr.f.minRating', String(state.filters.minRating));
+
+  writeLS('pr.f.q', state.filters.q);
+
+  writeLS('pr.f.selectedOnly', state.filters.selectedOnly ? '1' : '0');
+
+  render();
+
+});
+
+$resetFilters.addEventListener('click', ()=>{
+
+  state.filters = {used:'any',minRating:0,q:'',selectedOnly:false};
+
+  writeLS('pr.f.used','any'); writeLS('pr.f.minRating','0'); writeLS('pr.f.q',''); writeLS('pr.f.selectedOnly','0');
+
+  $fUsed.value='any'; $fMinRating.value='0'; $fQuery.value=''; $fSelectedOnly.checked=false;
+
+  render();
+
+});
+
+$selectVisible.addEventListener('click', ()=>{ const visible=applyFilters([...state.items]); visible.forEach(it=>{ it.meta.selected=true; saveMeta(it.id,it.meta); }); render(); });
+
+$selectNone.addEventListener('click', ()=>{ state.items.forEach(it=>{ if(it.meta.selected){ it.meta.selected=false; saveMeta(it.id,it.meta);} }); render(); });
+
+/* Row height + preview */
+
+function updateRowHeight(){
+
+  const px = Math.max(60, Math.round(state.baseMaxH * state.rowPct));
+
+  document.documentElement.style.setProperty('--rowH', px + 'px');
+
+  $rowHpx.textContent = `(≈ ${px}px)`;
+
+}
+
+function updateLayoutPreview(){
+
+  const cols = Math.max(1, Math.min(12, state.cols));
+
+  const px = Math.max(60, Math.round(state.baseMaxH * state.rowPct));
+
+  $lp.style.setProperty('--lpCols', cols);
+
+  $lp.style.setProperty('--lpH', px + 'px');
+
+}
+
+/* Selection count */
+
+function updateSelCount(){
+
+  const n = state.items.filter(it=> !!it.meta.selected).length;
+
+  $selCount.textContent = String(n);
+
+}
+
+</script>
+
+</body>
+
+</html>

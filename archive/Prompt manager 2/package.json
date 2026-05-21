@@ -1,0 +1,13 @@
+{
+  "name": "prompt-archive-manager",
+  "version": "1.0.0",
+  "description": "Professional AI Prompt Management Tool",
+  "main": "index.html",
+  "scripts": {
+    "build": "echo 'Build completed - static site ready'",
+    "start": "echo 'Starting static site'"
+  },
+  "keywords": ["AI", "prompts", "management", "tool"],
+  "author": "Il Tuo Nome",
+  "license": "MIT"
+}

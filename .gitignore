@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment
+.env
+.env.local
+*.key
+
+# OS Files
+.DS_Store
+Icon?
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Build outputs
+dist/
+build/
+
+# Netlify
+.netlify/
+
+# Temp files
+*.tmp
+
+# User data (optional - uncomment if you want to ignore)
+# data.json
+
+# Logs
+*.log
+npm-debug.log*

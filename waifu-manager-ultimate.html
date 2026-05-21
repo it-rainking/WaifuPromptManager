@@ -1,0 +1,2022 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Waifu Manager Ultimate — Photo + Caption + AI Prompts</title>
+  <style>
+  :root{
+    --gap:16px;
+    --card-bg:#ffffff;
+    --border:#e2e8f0;
+    --border-hover:#cbd5e1;
+    --muted:#64748b;
+    --accent:#6366f1;
+    --accent-hover:#4f46e5;
+    --accent-light:#eef2ff;
+    --star:#f59e0b;
+    --star-hover:#ea580c;
+    --success:#10b981;
+    --danger:#ef4444;
+    --danger-hover:#dc2626;
+    --bg-primary:#f8fafc;
+    --bg-secondary:#f1f5f9;
+    --text-primary:#0f172a;
+    --text-secondary:#475569;
+    --shadow-sm:0 1px 2px 0 rgba(0,0,0,0.05);
+    --shadow-md:0 4px 6px -1px rgba(0,0,0,0.1),0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1),0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);
+    --radius-sm:8px;
+    --radius-md:12px;
+    --radius-lg:16px;
+    --cols:4;
+    --rowH:240px;
+    /* Category colors */
+    --sfw:#10b981;
+    --nsfw:#f59e0b;
+    --explicit:#ef4444;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    margin:0;
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background-attachment:fixed;
+    color:var(--text-primary);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3), transparent 50%),
+               radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.2), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  header{position:sticky;top:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%);border-bottom:1px solid rgba(226,232,240,0.6);z-index:10;box-shadow:var(--shadow-sm)}
+  header .inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1600px;margin:0 auto}
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .controls > *{white-space:nowrap}
+  input[type="file"]{padding:8px 12px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all 0.2s ease;font-size:13px}
+  input[type="file"]:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+
+  .btn{padding:9px 16px;border:1px solid var(--border);background:linear-gradient(to bottom, #fff 0%, #fafafa 100%);border-radius:var(--radius-sm);cursor:pointer;font-weight:500;font-size:13px;transition:all 0.2s cubic-bezier(0.4, 0, 0.2, 1);box-shadow:var(--shadow-sm);color:var(--text-primary)}
+  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-hover);background:linear-gradient(to bottom, #fafafa 0%, #f5f5f5 100%)}
+  .btn:active{transform:translateY(0);box-shadow:var(--shadow-sm)}
+  .btn.primary{border-color:var(--accent);color:#fff;background:linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%)}
+  .btn.primary:hover{background:linear-gradient(135deg, var(--accent-hover) 0%, #4338ca 100%);border-color:var(--accent-hover);box-shadow:var(--shadow-lg);transform:translateY(-2px) scale(1.02)}
+  .btn.danger{border-color:var(--danger);color:#fff;background:linear-gradient(135deg, var(--danger) 0%, var(--danger-hover) 100%)}
+  .btn.danger:hover{background:linear-gradient(135deg, var(--danger-hover) 0%, #b91c1c 100%);transform:translateY(-2px) scale(1.02)}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+  label{display:inline-flex;gap:8px;align-items:center;font-weight:500;font-size:13px;color:var(--text-secondary)}
+  .hint{color:var(--muted);font-size:12px;font-weight:400}
+  .grid{padding:24px;display:grid;grid-template-columns:repeat(var(--cols), minmax(0,1fr));gap:var(--gap);max-width:1600px;margin:0 auto;position:relative;z-index:1}
+  .card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column;outline:0;box-shadow:var(--shadow-md);transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);position:relative;backdrop-filter:blur(8px)}
+  .card:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--shadow-xl);border-color:var(--border-hover)}
+  .card.active{box-shadow:0 0 0 4px var(--accent-light), var(--shadow-xl);border-color:var(--accent);transform:translateY(-4px)}
+
+  .ph{height:var(--rowH);background:linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;position:relative}
+  .ph img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;display:block;cursor:zoom-in;transition:transform 0.3s ease}
+  .card:hover .ph img{transform:scale(1.02)}
+  .select-tick{position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 10px;font-size:12px;display:flex;gap:6px;align-items:center;box-shadow:var(--shadow-md);transition:all 0.2s ease}
+  .select-tick:hover{background:#fff;box-shadow:var(--shadow-lg)}
+
+  /* Category badge positioning */
+  .category-badge{position:absolute;top:10px;right:10px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;box-shadow:var(--shadow-md);backdrop-filter:blur(8px)}
+  .category-sfw{background:var(--sfw);color:#fff}
+  .category-nsfw{background:var(--nsfw);color:#fff}
+  .category-explicit{background:var(--explicit);color:#fff}
+
+  /* Similarity batch badge */
+  .similarity-badge{position:absolute;top:50px;right:10px;padding:4px 10px;border-radius:999px;font-size:10px;font-weight:600;box-shadow:var(--shadow-md);backdrop-filter:blur(8px);color:#fff}
+  .similarity-0{background:#8b5cf6}
+  .similarity-1{background:#ec4899}
+  .similarity-2{background:#f59e0b}
+  .similarity-3{background:#10b981}
+  .similarity-4{background:#3b82f6}
+  .similarity-5{background:#ef4444}
+  .similarity-6{background:#14b8a6}
+  .similarity-7{background:#f97316}
+
+  .meta{padding:16px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);border-top:1px solid rgba(226,232,240,0.5)}
+  .caption{font-weight:600;color:var(--text-primary)}
+  .caption textarea{width:100%;min-height:64px;resize:vertical;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;transition:all 0.2s ease;line-height:1.5}
+  .caption textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+  .inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .inputs input[type="text"],.inputs input[type="number"]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;transition:all 0.2s ease}
+  .inputs input[type="text"]:focus,.inputs input[type="number"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+  .image-count-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);color:#fff;border-radius:999px;font-size:11px;font-weight:600;box-shadow:var(--shadow-sm);position:absolute;bottom:10px;left:10px;backdrop-filter:blur(8px)}
+  .row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .flag{display:flex;align-items:center;gap:8px;color:var(--text-primary);font-size:13px}
+  .stars{display:inline-flex;gap:4px;user-select:none;padding:4px}
+  .star{font-size:20px;cursor:pointer;color:#cbd5e1;transition:all 0.2s ease;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.1))}
+  .star:hover{color:var(--star-hover);transform:scale(1.3) rotate(15deg)}
+  .star.active{color:var(--star);transform:scale(1.1);filter:drop-shadow(0 2px 4px rgba(245,158,11,0.4))}
+
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .card-actions .btn{padding:6px 12px;font-size:12px}
+
+  .footer-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  select, input[type="number"], input[type="checkbox"], input[type="search"], input[type="text"]{padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;font-size:13px;transition:all 0.2s ease}
+  select:focus, input[type="number"]:focus, input[type="search"]:focus, input[type="text"]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+  input[type="checkbox"]{width:18px;height:18px;cursor:pointer;accent-color:var(--accent)}
+  textarea{padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;font-size:13px;font-family:inherit;transition:all 0.2s ease}
+  textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-light)}
+
+  .empty{padding:60px 40px;text-align:center;color:var(--muted);font-size:15px;background:rgba(255,255,255,0.5);border-radius:var(--radius-lg);backdrop-filter:blur(8px);box-shadow:var(--shadow-md);max-width:500px;margin:40px auto}
+  details summary{cursor:pointer;padding:8px;border-radius:var(--radius-sm);transition:background 0.2s ease}
+  details summary:hover{background:var(--bg-secondary)}
+  .badge{font:12px/1.4 ui-monospace,monospace;color:var(--text-secondary);background:var(--bg-secondary);border:1px solid var(--border);padding:4px 10px;border-radius:var(--radius-sm);font-weight:500;box-shadow:var(--shadow-sm)}
+  .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .pill{padding:8px 14px;border:1px solid var(--border);border-radius:999px;background:#fff;box-shadow:var(--shadow-sm);transition:all 0.2s ease}
+  .pill:hover{box-shadow:var(--shadow-md);border-color:var(--border-hover)}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;font-size:13px;font-weight:500;box-shadow:var(--shadow-sm)}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;background:rgba(15,23,42,0.92);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);display:none;align-items:center;justify-content:center;z-index:50;opacity:0;transition:opacity 0.3s ease;overflow-y:auto;padding:20px}
+  .lightbox.open{display:flex;animation:fadeIn 0.3s ease forwards}
+  @keyframes fadeIn{to{opacity:1}}
+  .lb-inner{max-width:95vw;max-height:90vh;display:flex;flex-direction:column;gap:16px;animation:slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  .lb-img-wrap{display:flex;align-items:center;justify-content:center;max-height:60vh;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-xl)}
+  .lb-img-wrap img{max-width:95vw;max-height:60vh;object-fit:contain;border-radius:var(--radius-lg)}
+  .lb-meta{color:#fff;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;font-size:14px;background:rgba(255,255,255,0.1);padding:12px 16px;border-radius:var(--radius-md);backdrop-filter:blur(8px)}
+  .lb-controls{position:fixed;inset:0;pointer-events:none}
+  .lb-btn{pointer-events:auto;position:absolute;top:50%;transform:translateY(-50%);border:none;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);color:#fff;font-size:28px;padding:12px 18px;border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s ease;box-shadow:var(--shadow-lg)}
+  .lb-btn:hover{background:rgba(255,255,255,0.25);transform:translateY(-50%) scale(1.05)}
+  .lb-prev{left:24px}
+  .lb-next{right:24px}
+  .lb-close{position:absolute;top:20px;right:20px;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);border:none;color:#fff;font-size:24px;padding:10px 14px;border-radius:var(--radius-md);cursor:pointer;transition:all 0.2s ease;box-shadow:var(--shadow-lg)}
+  .lb-close:hover{background:rgba(239,68,68,0.8);transform:scale(1.1)}
+
+  /* AI Form in Lightbox */
+  .lb-form{background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);padding:20px;border-radius:var(--radius-lg);max-width:800px;margin:0 auto;box-shadow:var(--shadow-xl)}
+  .lb-form h3{margin:0 0 16px;color:var(--text-primary);font-size:16px;font-weight:600}
+  .lb-form .form-grid{display:grid;gap:12px}
+  .lb-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lb-form .form-group{display:flex;flex-direction:column;gap:6px}
+  .lb-form label{font-size:12px;font-weight:600;color:var(--text-secondary)}
+  .lb-form .prompt-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+  /* Modal generic */
+  .modal{position:fixed;inset:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;z-index:100;opacity:0;transition:opacity 0.3s ease}
+  .modal.active{display:flex;animation:fadeIn 0.3s ease forwards}
+  .modal-content{background:#fff;padding:24px;border-radius:var(--radius-lg);max-width:500px;width:90%;box-shadow:var(--shadow-xl);animation:slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+  .modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .modal-header h2{margin:0;font-size:18px;color:var(--text-primary)}
+  .modal-close{background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted);padding:0;line-height:1}
+  .modal-close:hover{color:var(--danger)}
+  .modal-body{margin-bottom:16px}
+  .modal-footer{display:flex;gap:8px;justify-content:flex-end}
+
+  /* Folder list */
+  .folder-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .folder-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;display:flex;justify-content:space-between;align-items:center;transition:all 0.2s ease}
+  .folder-item:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+  .folder-info{display:flex;flex-direction:column;gap:4px}
+  .folder-name{font-weight:600;color:var(--text-primary)}
+  .folder-count{font-size:12px;color:var(--muted)}
+  .folder-actions{display:flex;gap:6px}
+  .folder-actions .btn{padding:6px 10px;font-size:12px}
+
+  /* Loading overlay */
+  .loading-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.85);backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%);display:none;align-items:center;justify-content:center;z-index:100;opacity:0;transition:opacity 0.3s ease}
+  .loading-overlay.active{display:flex;animation:fadeIn 0.3s ease forwards}
+  .loading-spinner{background:rgba(255,255,255,0.98);padding:32px 40px;border-radius:var(--radius-lg);display:flex;flex-direction:column;gap:16px;align-items:center;box-shadow:var(--shadow-xl);animation:slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+  .spinner{width:48px;height:48px;border:4px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loading-text{font-weight:600;color:var(--text-primary);font-size:15px}
+
+  /* Title section */
+  .app-title{text-align:center;padding:24px 20px;background:linear-gradient(135deg, rgba(99,102,241,0.1) 0%, rgba(118,75,162,0.1) 100%);backdrop-filter:blur(8px);border-bottom:1px solid rgba(226,232,240,0.6);position:relative;z-index:1}
+  .app-title h1{font-size:32px;font-weight:700;background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:0 0 8px}
+  .app-title p{color:var(--text-secondary);font-size:14px;margin:0}
+  </style>
+</head>
+
+<body>
+<!-- Title Section -->
+<div class="app-title">
+  <h1>Waifu Manager Ultimate</h1>
+  <p>Gestisci foto, caption, metadata e prompt AI in un'unica soluzione</p>
+</div>
+
+<header>
+  <div class="inner">
+    <div class="controls">
+      <label>📁 Carica Immagini
+        <input id="imagesInput" type="file" multiple accept="image/*,.heic,.heif,.tif,.tiff,.webp,.png,.jpg,.jpeg,.gif,.bmp" aria-label="Carica immagini" />
+      </label>
+      <button id="addMoreImagesBtn" class="btn primary" aria-label="Aggiungi altre immagini">➕ Aggiungi altre immagini</button>
+      <label>📝 Captions (.txt)
+        <input id="captionsInput" type="file" accept=".txt,text/plain" aria-label="Carica file captions" />
+      </label>
+      <button id="analyzeSimilarityBtn" class="btn primary" aria-label="Analizza similarità AI">🔍 Analizza Similarità (AI)</button>
+    </div>
+
+    <div class="controls toolbar-right">
+      <label>Colonne
+        <input id="cols" type="number" min="1" max="12" value="4" style="width:70px" aria-label="Numero di colonne" />
+      </label>
+      <label>Altezza riga
+        <select id="rowHeightPct" aria-label="Altezza riga">
+          <option value="0.5">50%</option>
+          <option value="0.3">30%</option>
+          <option value="0.1">10%</option>
+        </select>
+      </label>
+      <label>Ordina
+        <select id="sortBy" aria-label="Ordinamento">
+          <option value="index">Originale</option>
+          <option value="ratingDesc">Voto ↓</option>
+          <option value="ratingAsc">Voto ↑</option>
+          <option value="usedFirst">Usate prima</option>
+          <option value="nameAZ">Nome A→Z</option>
+          <option value="nameZA">Nome Z→A</option>
+        </select>
+      </label>
+      <button id="applySort" class="btn">Applica</button>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="inner" style="border-top:1px solid var(--border)">
+    <div class="filters">
+      <label>Usata
+        <select id="fUsed" class="pill">
+          <option value="any">Tutte</option>
+          <option value="yes">Solo usate</option>
+          <option value="no">Non usate</option>
+        </select>
+      </label>
+      <label>Categoria
+        <select id="fCategory" class="pill">
+          <option value="any">Tutte</option>
+          <option value="SFW">SFW</option>
+          <option value="NSFW">NSFW</option>
+          <option value="Explicit">Explicit</option>
+        </select>
+      </label>
+      <label>Modello AI
+        <select id="fModel" class="pill">
+          <option value="any">Tutti</option>
+          <option value="MeinaMix">MeinaMix</option>
+          <option value="Counterfeit">Counterfeit v2</option>
+          <option value="AbyssOrange">Abyss Orange</option>
+          <option value="Waifu Diffusion">Waifu Diffusion</option>
+          <option value="Analog Anime">Analog Diffusion Anime</option>
+          <option value="Pony">Pony Diffusion XL</option>
+        </select>
+      </label>
+      <label>Batch Similarità
+        <select id="fSimilarity" class="pill">
+          <option value="any">Tutti i batch</option>
+        </select>
+      </label>
+      <label>Cerca
+        <input id="fQuery" type="search" placeholder="nome, luogo, caption, tags..." class="pill" style="min-width:200px" />
+      </label>
+      <label class="pill">
+        <input id="fSelectedOnly" type="checkbox" /> Solo selezionate
+      </label>
+      <button id="applyFilters" class="btn">Filtra</button>
+      <button id="resetFilters" class="btn">Reset</button>
+    </div>
+  </div>
+
+  <!-- Batch Actions -->
+  <div class="inner" style="border-top:1px solid var(--border)">
+    <div class="footer-bar">
+      <span class="chip">Selezionate: <strong id="selCount">0</strong></span>
+      <button id="selectVisible" class="btn">Seleziona visibili</button>
+      <button id="selectNone" class="btn">Deseleziona</button>
+      <button id="deleteSelectedBtn" class="btn danger">🗑️ Elimina selezionate</button>
+      <button id="addToFolderBtn" class="btn">📁 Aggiungi a cartella</button>
+      <button id="manageFoldersBtn" class="btn">📂 Gestisci cartelle</button>
+      <div style="margin-left:auto"></div>
+      <button id="exportSelectedBtn" class="btn">⬇️ Export selezione (JSON)</button>
+      <button id="exportPreviewBtn" class="btn primary">🖼️ Export preview (HTML)</button>
+    </div>
+  </div>
+
+  <!-- Project Management -->
+  <div class="inner" style="border-top:1px solid var(--border)">
+    <div class="footer-bar">
+      <strong>Progetto:</strong>
+      <span id="status" class="badge" role="status">In attesa di file...</span>
+      <div style="margin-left:auto"></div>
+      <button id="openProjectBtn" class="btn">📂 Apri progetto</button>
+      <button id="saveProjectBtn" class="btn">💾 Salva progetto</button>
+      <button id="exportBtn" class="btn">⬇️ Export tutto (JSON)</button>
+      <label class="btn">
+        ⬆️ Import JSON
+        <input id="importJson" type="file" accept="application/json" style="display:none" />
+      </label>
+      <button id="clearBtn" class="btn danger">🧹 Pulisci dati</button>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <div id="grid" class="grid"></div>
+  <div id="empty" class="empty">Carica immagini e captions per iniziare.</div>
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-modal="true" role="dialog">
+  <div class="lb-controls">
+    <button class="lb-btn lb-prev" title="Precedente (←)">⟨</button>
+    <button class="lb-btn lb-next" title="Successiva (→)">⟩</button>
+    <button class="lb-close" title="Chiudi (Esc)">✕</button>
+  </div>
+  <div class="lb-inner">
+    <div class="lb-img-wrap"><img id="lbImg" alt="" /></div>
+    <div class="lb-meta">
+      <div><span id="lbName" class="badge"></span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <span id="lbCaption" class="badge"></span>
+        <span id="lbInfo" class="badge"></span>
+      </div>
+    </div>
+
+    <!-- AI Prompt Form in Lightbox -->
+    <div class="lb-form">
+      <h3>🤖 AI Prompt Management</h3>
+      <div class="form-grid">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome Waifu</label>
+            <input id="lbWaifuName" type="text" placeholder="Nome personaggio..." />
+          </div>
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="lbCategory">
+              <option value="">Nessuna</option>
+              <option value="SFW">SFW</option>
+              <option value="NSFW">NSFW</option>
+              <option value="Explicit">Explicit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Descrizione Waifu</label>
+          <textarea id="lbWaifuDesc" rows="2" placeholder="Descrizione del personaggio..."></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Modello AI</label>
+            <select id="lbAIModel">
+              <option value="MeinaMix">MeinaMix</option>
+              <option value="Counterfeit">Counterfeit v2</option>
+              <option value="AbyssOrange">Abyss Orange</option>
+              <option value="Waifu Diffusion">Waifu Diffusion 1.4/1.5</option>
+              <option value="Analog Anime">Analog Diffusion Anime</option>
+              <option value="Pony">Pony Diffusion XL</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Dimensioni</label>
+            <div style="display:flex;gap:8px">
+              <input id="lbWidth" type="number" placeholder="512" value="512" style="width:80px" />
+              <span style="align-self:center">×</span>
+              <input id="lbHeight" type="number" placeholder="768" value="768" style="width:80px" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Prompt Positivo</label>
+          <textarea id="lbPromptPos" rows="3" placeholder="Prompt positivo..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Prompt Negativo</label>
+          <textarea id="lbPromptNeg" rows="2" placeholder="Prompt negativo..."></textarea>
+        </div>
+
+        <div class="prompt-actions">
+          <button id="lbCopyPos" class="btn">📋 Copia Positivo</button>
+          <button id="lbCopyNeg" class="btn">📋 Copia Negativo</button>
+          <button id="lbDuplicate" class="btn">📑 Duplica prompt</button>
+          <button id="lbSaveAI" class="btn primary">💾 Salva AI Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOLDER MODAL -->
+<div id="folderModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>📂 Gestione Cartelle</h2>
+      <button class="modal-close" onclick="closeFolderModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:16px">
+        <label>Nuova cartella</label>
+        <div style="display:flex;gap:8px">
+          <input id="newFolderName" type="text" placeholder="Nome cartella..." style="flex:1" />
+          <button id="createFolderBtn" class="btn primary">Crea</button>
+        </div>
+      </div>
+      <div id="folderList" class="folder-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD TO FOLDER MODAL -->
+<div id="addToFolderModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Aggiungi a cartella</h2>
+      <button class="modal-close" onclick="closeAddToFolderModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <label>Seleziona cartella</label>
+      <select id="targetFolder" style="width:100%;margin-top:8px"></select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeAddToFolderModal()">Annulla</button>
+      <button id="confirmAddToFolder" class="btn primary">Aggiungi</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="loading-spinner">
+    <div class="spinner"></div>
+    <div class="loading-text" id="loadingText">Caricamento...</div>
+  </div>
+</div>
+
+<script>
+/* ======================== CONFIG & STATE ======================== */
+const CONFIG = {
+  version: 'v2',
+  namespace: 'waifuManager',
+  maxImageSize: 50 * 1024 * 1024,  // 50MB
+  maxCaptionSize: 5 * 1024 * 1024,  // 5MB
+  azureVisionKey: '',
+  azureVisionEndpoint: '',
+  validImageTypes: ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/bmp', 'image/tiff', 'image/heic', 'image/heif']
+};
+
+const state = {
+  items: [], // Enhanced with AI fields
+  folders: [],
+  similarityBatches: [], // NEW: Array of similarity batch objects
+  sortBy: readLS('wm.sortBy','index'),
+  cols: parseInt(readLS('wm.cols','4'),10),
+  rowPct: parseFloat(readLS('wm.rowPct','0.5')),
+  baseMaxH: 480,
+  filters: {
+    used: readLS('wm.f.used','any'),
+    category: readLS('wm.f.category','any'),
+    model: readLS('wm.f.model','any'),
+    similarity: readLS('wm.f.similarity','any'), // NEW
+    q: readLS('wm.f.q',''),
+    selectedOnly: readLS('wm.f.selectedOnly','0')==='1'
+  },
+  lbIndex: -1,
+  fileHandle: null,
+  autosaveTimer: null,
+  nextCaptionIndex: 0 // NEW: Track caption index for multi-load
+};
+
+function readLS(k, def){ try{ const v=localStorage.getItem(k); return v===null?def:v; }catch(e){ return def; } }
+function writeLS(k,v){ try{ localStorage.setItem(k, typeof v==='string'?v:String(v)); }catch(e){} }
+
+/* ======================== DOM REFS ======================== */
+const $grid = document.getElementById('grid');
+const $empty = document.getElementById('empty');
+const $status = document.getElementById('status');
+const $imagesInput = document.getElementById('imagesInput');
+const $addMoreImagesBtn = document.getElementById('addMoreImagesBtn');
+const $captionsInput = document.getElementById('captionsInput');
+const $analyzeSimilarityBtn = document.getElementById('analyzeSimilarityBtn');
+const $fSimilarity = document.getElementById('fSimilarity');
+const $sortBy = document.getElementById('sortBy');
+const $applySort = document.getElementById('applySort');
+const $cols = document.getElementById('cols');
+const $rowHeightPct = document.getElementById('rowHeightPct');
+const $exportBtn = document.getElementById('exportBtn');
+const $exportSelectedBtn = document.getElementById('exportSelectedBtn');
+const $exportPreviewBtn = document.getElementById('exportPreviewBtn');
+const $importJson = document.getElementById('importJson');
+const $clearBtn = document.getElementById('clearBtn');
+const $fUsed = document.getElementById('fUsed');
+const $fCategory = document.getElementById('fCategory');
+const $fModel = document.getElementById('fModel');
+const $fQuery = document.getElementById('fQuery');
+const $applyFilters = document.getElementById('applyFilters');
+const $resetFilters = document.getElementById('resetFilters');
+const $fSelectedOnly = document.getElementById('fSelectedOnly');
+const $selCount = document.getElementById('selCount');
+const $selectVisible = document.getElementById('selectVisible');
+const $selectNone = document.getElementById('selectNone');
+const $deleteSelectedBtn = document.getElementById('deleteSelectedBtn');
+const $addToFolderBtn = document.getElementById('addToFolderBtn');
+const $manageFoldersBtn = document.getElementById('manageFoldersBtn');
+const $openProjectBtn = document.getElementById('openProjectBtn');
+const $saveProjectBtn = document.getElementById('saveProjectBtn');
+const $lightbox = document.getElementById('lightbox');
+const $lbImg = document.getElementById('lbImg');
+const $loadingOverlay = document.getElementById('loadingOverlay');
+const $loadingText = document.getElementById('loadingText');
+
+/* Init UI */
+$sortBy.value = state.sortBy;
+$cols.value = state.cols;
+document.documentElement.style.setProperty('--cols', state.cols);
+$rowHeightPct.value = String(state.rowPct);
+$fUsed.value = state.filters.used;
+$fCategory.value = state.filters.category;
+$fModel.value = state.filters.model;
+$fSimilarity.value = state.filters.similarity;
+$fQuery.value = state.filters.q;
+$fSelectedOnly.checked = state.filters.selectedOnly;
+
+/* Load folders from localStorage */
+loadFolders();
+
+/* ======================== UTILITY FUNCTIONS ======================== */
+function escapeHTML(s){
+  return String(s||'').replace(/[&<>"']/g, m=>({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#039;'
+  }[m]));
+}
+
+function makeId(file){
+  const safeName = file.name.replace(/[^\w\s.-]/g, '_');
+  return `${safeName}__${file.size}__${file.lastModified}`;
+}
+
+function ts(){ return new Date().toISOString().replace(/[:.-]/g,'').slice(0,14); }
+
+function setStatus(msg){ $status.textContent = msg; }
+
+function showLoading(msg){
+  $loadingText.textContent = msg;
+  $loadingOverlay.classList.add('active');
+}
+function hideLoading(){ $loadingOverlay.classList.remove('active'); }
+
+/* ======================== FILE HANDLING ======================== */
+let loadedImages = [];
+let captions = [];
+
+$imagesInput.addEventListener('change', async (e)=>{
+  try {
+    const files = Array.from(e.target.files || []);
+    const invalidFiles = files.filter(f => f.size > CONFIG.maxImageSize);
+
+    if(invalidFiles.length > 0){
+      alert(`File troppo grandi (max 50MB):\n${invalidFiles.map(f => f.name).join(', ')}`);
+      loadedImages = files.filter(f => !invalidFiles.includes(f));
+    } else {
+      loadedImages = files;
+    }
+
+    await tryBuild();
+  } catch(err) {
+    console.error('Errore caricamento immagini:', err);
+    setStatus('Errore: ' + err.message);
+  }
+});
+
+$captionsInput.addEventListener('change', async (e)=>{
+  try {
+    const file = e.target.files?.[0];
+    if(file && file.size > CONFIG.maxCaptionSize){
+      alert(`File caption troppo grande (max 5MB)`);
+      captions = [];
+      return;
+    }
+    captions = file ? await readTxtLines(file) : [];
+    await tryBuild();
+  } catch(err) {
+    console.error('Errore caricamento captions:', err);
+    setStatus('Errore: ' + err.message);
+  }
+});
+
+function readTxtLines(file){
+  return new Promise((res,rej)=>{
+    const fr = new FileReader();
+    fr.onload = () => {
+      const text = (fr.result||'').toString().replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+      res(text.split('\n'));
+    };
+    fr.onerror = rej;
+    fr.readAsText(file,'utf-8');
+  });
+}
+
+async function tryBuild(){
+  if(!loadedImages.length || !captions.length){
+    setStatus('Seleziona immagini e captions.');
+    return;
+  }
+
+  showLoading('Caricamento immagini...');
+
+  loadedImages.sort((a,b)=> a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  const n = Math.min(loadedImages.length, captions.length);
+
+  // Cleanup old URLs
+  state.items.forEach(it => {
+    if(it.url) URL.revokeObjectURL(it.url);
+  });
+
+  const items = [];
+  for(let i=0;i<n;i++){
+    const file = loadedImages[i];
+    const id = makeId(file);
+    const saved = loadMeta(id);
+    const savedCaption = saved?.captionOverride ?? null;
+
+    items.push({
+      id,
+      name: file.name,
+      file,
+      url: URL.createObjectURL(file),
+      caption: savedCaption !== null ? savedCaption : (captions[i]||'').trim(),
+      meta: {
+        name: '',
+        place: '',
+        used: false,
+        rating: 0,
+        captionOverride: null,
+        selected: false,
+        imageCount: 1,
+        // AI fields
+        waifuName: '',
+        waifuDescription: '',
+        promptPositive: '',
+        promptNegative: '',
+        aiModel: 'MeinaMix',
+        category: '',
+        settings: {
+          width: 512,
+          height: 768,
+          steps: 20,
+          cfg_scale: 7,
+          sampler_name: 'Euler a',
+          batch_size: 1
+        },
+        upscale: {
+          scale: 2,
+          upscaler: 'R-ESRGAN 4x+'
+        },
+        folder: null,
+        folderIndex: 0,
+        ...(saved||{})
+      },
+      index: i,
+      dim: {w:null,h:null}
+    });
+  }
+
+  state.items = items;
+  setStatus(`Caricate ${items.length} immagini.`);
+
+  await measureAll();
+  recomputeBaseMaxH();
+  updateRowHeight();
+
+  hideLoading();
+  setStatus(`Pronte ${items.length} immagini.`);
+  render();
+}
+
+async function measureAll(){
+  await Promise.all(state.items.map(it => new Promise((resolve)=>{
+    const img = new Image();
+    img.onload = ()=>{ it.dim = {w: img.naturalWidth||0, h: img.naturalHeight||0}; resolve(); };
+    img.onerror = ()=>{ it.dim = {w:0,h:0}; resolve(); };
+    img.src = it.url;
+  })));
+}
+
+function recomputeBaseMaxH(){
+  const hs = state.items.map(it=> it.dim?.h||0).filter(h=>h>0);
+  state.baseMaxH = hs.length ? Math.max(...hs) : 480;
+}
+
+function updateRowHeight(){
+  const h = Math.round(state.baseMaxH * state.rowPct);
+  document.documentElement.style.setProperty('--rowH', h+'px');
+}
+
+/* ======================== PERSISTENCE ======================== */
+function saveMeta(id, meta){
+  try{
+    localStorage.setItem(`${CONFIG.namespace}:${id}`, JSON.stringify(meta));
+    scheduleAutosave();
+  }catch(e){
+    console.error('Error saving meta:', e);
+  }
+}
+
+function loadMeta(id){
+  try{
+    const s = localStorage.getItem(`${CONFIG.namespace}:${id}`);
+    return s ? JSON.parse(s) : null;
+  }catch(e){
+    return null;
+  }
+}
+
+function deleteMeta(id){
+  try{
+    localStorage.removeItem(`${CONFIG.namespace}:${id}`);
+  }catch(e){}
+}
+
+function saveFolders(){
+  try{
+    localStorage.setItem(`${CONFIG.namespace}:folders`, JSON.stringify(state.folders));
+  }catch(e){}
+}
+
+function loadFolders(){
+  try{
+    const s = localStorage.getItem(`${CONFIG.namespace}:folders`);
+    state.folders = s ? JSON.parse(s) : [];
+  }catch(e){
+    state.folders = [];
+  }
+}
+
+/* ======================== FOLDER MANAGEMENT ======================== */
+function createFolder(name){
+  const id = `folder_${Date.now()}`;
+  state.folders.push({
+    id,
+    name,
+    createdAt: Date.now(),
+    imageIds: [],
+    exported: false
+  });
+  saveFolders();
+  renderFolderList();
+}
+
+function renameFolder(folderId, newName){
+  const folder = state.folders.find(f => f.id === folderId);
+  if(folder){
+    folder.name = newName;
+    saveFolders();
+    renderFolderList();
+  }
+}
+
+function deleteFolder(folderId){
+  if(!confirm('Eliminare questa cartella? Le immagini non saranno eliminate.')) return;
+
+  // Remove folder reference from items
+  state.items.forEach(it => {
+    if(it.meta.folder === folderId){
+      it.meta.folder = null;
+      saveMeta(it.id, it.meta);
+    }
+  });
+
+  state.folders = state.folders.filter(f => f.id !== folderId);
+  saveFolders();
+  renderFolderList();
+  render();
+}
+
+function addImagesToFolder(folderId, imageIds){
+  const folder = state.folders.find(f => f.id === folderId);
+  if(!folder) return;
+
+  imageIds.forEach(id => {
+    if(!folder.imageIds.includes(id)){
+      folder.imageIds.push(id);
+    }
+    const item = state.items.find(it => it.id === id);
+    if(item){
+      item.meta.folder = folderId;
+      saveMeta(item.id, item.meta);
+    }
+  });
+
+  saveFolders();
+  closeAddToFolderModal();
+  render();
+}
+
+async function exportFolder(folderId){
+  const folder = state.folders.find(f => f.id === folderId);
+  if(!folder) return;
+
+  const items = state.items.filter(it => it.meta.folder === folderId);
+  if(!items.length){
+    alert('Nessuna immagine in questa cartella.');
+    return;
+  }
+
+  showLoading('Esportazione cartella...');
+
+  // Create a simple export with images and captions
+  const exportData = {
+    folderName: folder.name,
+    createdAt: new Date().toISOString(),
+    images: items.map(it => ({
+      name: it.name,
+      caption: it.caption,
+      meta: it.meta
+    }))
+  };
+
+  downloadJSON(exportData, `folder-${folder.name}-${ts()}.json`);
+
+  hideLoading();
+}
+
+function renderFolderList(){
+  const $list = document.getElementById('folderList');
+  if(!$list) return;
+
+  if(!state.folders.length){
+    $list.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px">Nessuna cartella creata</p>';
+    return;
+  }
+
+  $list.innerHTML = state.folders.map(f => {
+    const count = state.items.filter(it => it.meta.folder === f.id).length;
+    return `
+      <div class="folder-item">
+        <div class="folder-info">
+          <div class="folder-name">${escapeHTML(f.name)}</div>
+          <div class="folder-count">${count} immagini</div>
+        </div>
+        <div class="folder-actions">
+          <button class="btn" onclick="renameFolder('${f.id}', prompt('Nuovo nome:', '${escapeHTML(f.name).replace(/'/g, "\\'")}') || '${escapeHTML(f.name)}')">✏️</button>
+          <button class="btn" onclick="exportFolder('${f.id}')">⬇️</button>
+          <button class="btn danger" onclick="deleteFolder('${f.id}')">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ======================== DELETE OPERATIONS ======================== */
+function deletePhoto(id){
+  if(!confirm('Eliminare questa immagine?')) return;
+
+  const item = state.items.find(it => it.id === id);
+  if(item && item.url){
+    URL.revokeObjectURL(item.url);
+  }
+
+  deleteMeta(id);
+  state.items = state.items.filter(it => it.id !== id);
+
+  // Remove from folders
+  state.folders.forEach(f => {
+    f.imageIds = f.imageIds.filter(imgId => imgId !== id);
+  });
+  saveFolders();
+
+  render();
+}
+
+function batchDeletePhotos(){
+  const selected = state.items.filter(it => it.meta.selected);
+  if(!selected.length){
+    alert('Nessuna immagine selezionata.');
+    return;
+  }
+
+  if(!confirm(`Eliminare ${selected.length} immagini selezionate?`)) return;
+
+  showLoading('Eliminazione in corso...');
+
+  selected.forEach(it => {
+    if(it.url) URL.revokeObjectURL(it.url);
+    deleteMeta(it.id);
+
+    // Remove from folders
+    state.folders.forEach(f => {
+      f.imageIds = f.imageIds.filter(imgId => imgId !== it.id);
+    });
+  });
+
+  saveFolders();
+  state.items = state.items.filter(it => !it.meta.selected);
+
+  hideLoading();
+  render();
+}
+
+/* ======================== AI LOCATION DETECTION ======================== */
+async function detectLocationAI(){
+  if(!CONFIG.azureVisionKey || !CONFIG.azureVisionEndpoint){
+    alert('Configura Azure Vision API:\n\nModifica CONFIG.azureVisionKey e CONFIG.azureVisionEndpoint nel codice.');
+    return;
+  }
+
+  const currentItem = state.items[state.lbIndex];
+  if(!currentItem) return;
+
+  try{
+    showLoading('Analisi immagine con AI...');
+
+    // Convert file to blob for API
+    const formData = new FormData();
+    formData.append('image', currentItem.file);
+
+    const response = await fetch(`${CONFIG.azureVisionEndpoint}/vision/v3.2/analyze?visualFeatures=Tags,Description`, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': CONFIG.azureVisionKey,
+        'Content-Type': 'application/octet-stream'
+      },
+      body: currentItem.file
+    });
+
+    if(!response.ok) throw new Error('API request failed');
+
+    const data = await response.json();
+    const tags = data.tags?.map(t => t.name).slice(0, 5).join(', ') || '';
+    const suggestion = tags ? `Detected: ${tags}` : 'Unknown';
+
+    currentItem.meta.locationAI = suggestion;
+    currentItem.meta.place = suggestion;
+    saveMeta(currentItem.id, currentItem.meta);
+
+    // Update UI
+    document.querySelector(`[data-id="${currentItem.id}"] input[data-field="place"]`).value = suggestion;
+
+    hideLoading();
+    alert(`Luogo rilevato: ${suggestion}`);
+
+  }catch(err){
+    hideLoading();
+    console.error('AI detection error:', err);
+    alert('Errore rilevamento AI. Verifica configurazione Azure Vision API.');
+  }
+}
+
+$detectLocationBtn.addEventListener('click', ()=>{
+  if(state.lbIndex === -1){
+    alert('Apri un\'immagine nel lightbox prima.');
+    return;
+  }
+  detectLocationAI();
+});
+
+/* ======================== COPY TO CLIPBOARD ======================== */
+async function copyToClipboard(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    alert('Copiato negli appunti!');
+  }catch(err){
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    alert('Copiato negli appunti!');
+  }
+}
+
+document.getElementById('lbCopyPos').addEventListener('click', ()=>{
+  const text = document.getElementById('lbPromptPos').value;
+  if(!text) return alert('Nessun prompt positivo da copiare.');
+  copyToClipboard(text);
+});
+
+document.getElementById('lbCopyNeg').addEventListener('click', ()=>{
+  const text = document.getElementById('lbPromptNeg').value;
+  if(!text) return alert('Nessun prompt negativo da copiare.');
+  copyToClipboard(text);
+});
+
+/* ======================== DUPLICATE PROMPT ======================== */
+document.getElementById('lbDuplicate').addEventListener('click', ()=>{
+  const item = state.items[state.lbIndex];
+  if(!item) return;
+
+  // Create a copy in the next position
+  const duplicate = {
+    ...item,
+    id: makeId({name: item.name + '_copy', size: item.file.size, lastModified: Date.now()}),
+    name: item.name.replace(/(\.[^.]+)$/, '_copy$1'),
+    meta: {...item.meta, selected: false}
+  };
+
+  state.items.splice(state.lbIndex + 1, 0, duplicate);
+  saveMeta(duplicate.id, duplicate.meta);
+
+  alert('Prompt duplicato!');
+  render();
+});
+
+/* ======================== FILTERS & SORTING ======================== */
+function applyFilters(list){
+  const used = state.filters.used;
+  const category = state.filters.category;
+  const model = state.filters.model;
+  const similarity = state.filters.similarity;
+  const q = (state.filters.q||'').toLowerCase().trim();
+  const selOnly = state.filters.selectedOnly;
+
+  return list.filter(it=>{
+    if(used==='yes' && !it.meta?.used) return false;
+    if(used==='no' && it.meta?.used) return false;
+    if(selOnly && !it.meta?.selected) return false;
+    if(category!=='any' && it.meta?.category !== category) return false;
+    if(model!=='any' && it.meta?.aiModel !== model) return false;
+
+    // NEW: Similarity batch filter
+    if(similarity!=='any'){
+      const batchIdx = parseInt(similarity, 10);
+      if(it.meta?.similarityBatch !== batchIdx) return false;
+    }
+
+    if(q){
+      const hay = [
+        it.meta?.name||'',
+        it.meta?.place||'',
+        it.caption||'',
+        it.name||'',
+        it.meta?.waifuName||'',
+        it.meta?.promptPositive||'',
+        it.meta?.promptNegative||'',
+        ...(it.meta?.aiTags || []) // NEW: Include AI tags in search
+      ].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+
+    return true;
+  });
+}
+
+function sortList(list){
+  switch(state.sortBy){
+    case 'ratingDesc': list.sort((a,b)=> (b.meta?.rating||0) - (a.meta?.rating||0)); break;
+    case 'ratingAsc':  list.sort((a,b)=> (a.meta?.rating||0) - (b.meta?.rating||0)); break;
+    case 'usedFirst':  list.sort((a,b)=> Number(b.meta?.used||0) - Number(a.meta?.used||0)); break;
+    case 'nameAZ':     list.sort((a,b)=> (a.meta?.name||'').localeCompare(b.meta?.name||'')); break;
+    case 'nameZA':     list.sort((a,b)=> (b.meta?.name||'').localeCompare(a.meta?.name||'')); break;
+    case 'index':
+    default:           list.sort((a,b)=> a.index - b.index);
+  }
+}
+
+function render(){
+  if(!state.items.length){
+    $grid.innerHTML = '';
+    $empty.style.display = 'block';
+    updateSelCount();
+    return;
+  }
+
+  $empty.style.display = 'none';
+  let list = [...state.items];
+  list = applyFilters(list);
+  sortList(list);
+
+  $grid.innerHTML = list.map(it => renderCard(it)).join('');
+  updateSelCount();
+  attachCardEvents();
+}
+
+function renderCard(it){
+  const categoryBadge = it.meta.category ?
+    `<div class="category-badge category-${it.meta.category.toLowerCase()}">${escapeHTML(it.meta.category)}</div>` : '';
+
+  // NEW: Similarity batch badge
+  const similarityBadge = it.meta.similarityBatch !== null && it.meta.similarityBatch !== undefined ?
+    `<div class="similarity-badge similarity-${it.meta.similarityBatch % 8}">Batch ${it.meta.similarityBatch + 1}</div>` : '';
+
+  const folderBadge = it.meta.folder ?
+    `<div class="image-count-badge">📁 ${escapeHTML(state.folders.find(f => f.id === it.meta.folder)?.name || 'Folder')}</div>` :
+    (it.meta.imageCount > 1 ? `<div class="image-count-badge">📸 ${it.meta.imageCount}</div>` : '');
+
+  return `
+    <div class="card" data-id="${escapeHTML(it.id)}">
+      <div class="ph">
+        <img src="${it.url}" alt="${escapeHTML(it.caption)}" loading="lazy" onclick="openLightbox('${escapeHTML(it.id)}')" />
+        <div class="select-tick">
+          <input type="checkbox" data-field="selected" ${it.meta.selected?'checked':''} />
+          <span>#${it.index+1}</span>
+        </div>
+        ${categoryBadge}
+        ${similarityBadge}
+        ${folderBadge}
+      </div>
+      <div class="meta">
+        <div class="caption">
+          <textarea data-field="caption" placeholder="Caption...">${escapeHTML(it.caption)}</textarea>
+        </div>
+        <div class="inputs">
+          <input type="text" data-field="name" placeholder="Nome" value="${escapeHTML(it.meta.name||'')}" />
+          <input type="text" data-field="place" placeholder="Luogo" value="${escapeHTML(it.meta.place||'')}" />
+        </div>
+        <div class="row">
+          <label class="flag">
+            <input type="checkbox" data-field="used" ${it.meta.used?'checked':''} />
+            Usata
+          </label>
+          <div class="stars" data-field="rating">
+            ${[1,2,3,4,5].map(n => `<span class="star ${(it.meta.rating||0)>=n?'active':''}" data-value="${n}">★</span>`).join('')}
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn" onclick="openLightbox('${escapeHTML(it.id)}')">✏️ Edit AI</button>
+          <button class="btn danger" onclick="deletePhoto('${escapeHTML(it.id)}')">🗑️ Delete</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function attachCardEvents(){
+  document.querySelectorAll('.card').forEach(card => {
+    const id = card.dataset.id;
+    const item = state.items.find(it => it.id === id);
+    if(!item) return;
+
+    // Caption
+    const $caption = card.querySelector('textarea[data-field="caption"]');
+    if($caption){
+      $caption.addEventListener('input', debounce(()=>{
+        item.caption = $caption.value;
+        item.meta.captionOverride = $caption.value;
+        saveMeta(item.id, item.meta);
+      }, 300));
+    }
+
+    // Name
+    const $name = card.querySelector('input[data-field="name"]');
+    if($name){
+      $name.addEventListener('input', debounce(()=>{
+        item.meta.name = $name.value;
+        saveMeta(item.id, item.meta);
+      }, 300));
+    }
+
+    // Place
+    const $place = card.querySelector('input[data-field="place"]');
+    if($place){
+      $place.addEventListener('input', debounce(()=>{
+        item.meta.place = $place.value;
+        saveMeta(item.id, item.meta);
+      }, 300));
+    }
+
+    // Used
+    const $used = card.querySelector('input[data-field="used"]');
+    if($used){
+      $used.addEventListener('change', ()=>{
+        item.meta.used = $used.checked;
+        saveMeta(item.id, item.meta);
+      });
+    }
+
+    // Selected
+    const $sel = card.querySelector('input[data-field="selected"]');
+    if($sel){
+      $sel.addEventListener('change', ()=>{
+        item.meta.selected = $sel.checked;
+        saveMeta(item.id, item.meta);
+        updateSelCount();
+      });
+    }
+
+    // Rating
+    const $stars = card.querySelectorAll('.star');
+    $stars.forEach($star => {
+      $star.addEventListener('click', ()=>{
+        const rating = parseInt($star.dataset.value, 10);
+        item.meta.rating = rating;
+        saveMeta(item.id, item.meta);
+        render();
+      });
+    });
+  });
+}
+
+function debounce(fn, ms){
+  let timer;
+  return function(...args){
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), ms);
+  };
+}
+
+function updateSelCount(){
+  const count = state.items.filter(it => it.meta.selected).length;
+  $selCount.textContent = count;
+}
+
+/* ======================== LIGHTBOX ======================== */
+function openLightbox(id){
+  const idx = state.items.findIndex(it => it.id === id);
+  if(idx === -1) return;
+
+  state.lbIndex = idx;
+  const it = state.items[idx];
+
+  $lbImg.src = it.url;
+  $lbImg.alt = it.caption;
+  document.getElementById('lbName').textContent = it.meta.name || it.name;
+  document.getElementById('lbCaption').textContent = it.caption;
+  document.getElementById('lbInfo').textContent = `${it.meta.place||''} • ★${it.meta.rating||0} • ${it.meta.used?'Usata':'Non usata'}`;
+
+  // Load AI form
+  document.getElementById('lbWaifuName').value = it.meta.waifuName || '';
+  document.getElementById('lbCategory').value = it.meta.category || '';
+  document.getElementById('lbWaifuDesc').value = it.meta.waifuDescription || '';
+  document.getElementById('lbAIModel').value = it.meta.aiModel || 'MeinaMix';
+  document.getElementById('lbWidth').value = it.meta.settings?.width || 512;
+  document.getElementById('lbHeight').value = it.meta.settings?.height || 768;
+  document.getElementById('lbPromptPos').value = it.meta.promptPositive || '';
+  document.getElementById('lbPromptNeg').value = it.meta.promptNegative || '';
+
+  $lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  $lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+  state.lbIndex = -1;
+}
+
+function navigateLightbox(delta){
+  const newIdx = state.lbIndex + delta;
+  if(newIdx < 0 || newIdx >= state.items.length) return;
+  openLightbox(state.items[newIdx].id);
+}
+
+// Lightbox controls
+document.querySelector('.lb-close').addEventListener('click', closeLightbox);
+document.querySelector('.lb-prev').addEventListener('click', () => navigateLightbox(-1));
+document.querySelector('.lb-next').addEventListener('click', () => navigateLightbox(1));
+$lightbox.addEventListener('click', (e)=>{
+  if(e.target === $lightbox) closeLightbox();
+});
+
+// Save AI data
+document.getElementById('lbSaveAI').addEventListener('click', ()=>{
+  const item = state.items[state.lbIndex];
+  if(!item) return;
+
+  item.meta.waifuName = document.getElementById('lbWaifuName').value;
+  item.meta.category = document.getElementById('lbCategory').value;
+  item.meta.waifuDescription = document.getElementById('lbWaifuDesc').value;
+  item.meta.aiModel = document.getElementById('lbAIModel').value;
+  item.meta.settings.width = parseInt(document.getElementById('lbWidth').value) || 512;
+  item.meta.settings.height = parseInt(document.getElementById('lbHeight').value) || 768;
+  item.meta.promptPositive = document.getElementById('lbPromptPos').value;
+  item.meta.promptNegative = document.getElementById('lbPromptNeg').value;
+
+  saveMeta(item.id, item.meta);
+  alert('AI data salvati!');
+  render();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', (e)=>{
+  if(state.lbIndex === -1) return;
+
+  if(e.key === 'Escape') closeLightbox();
+  if(e.key === 'ArrowLeft') navigateLightbox(-1);
+  if(e.key === 'ArrowRight') navigateLightbox(1);
+
+  const item = state.items[state.lbIndex];
+  if(!item) return;
+
+  // Rating shortcuts
+  if(e.key >= '1' && e.key <= '5'){
+    item.meta.rating = parseInt(e.key);
+    saveMeta(item.id, item.meta);
+    render();
+    openLightbox(item.id);
+  }
+
+  // Toggle used
+  if(e.key.toLowerCase() === 'u'){
+    item.meta.used = !item.meta.used;
+    saveMeta(item.id, item.meta);
+    render();
+    openLightbox(item.id);
+  }
+
+  // Toggle selected
+  if(e.key.toLowerCase() === 's'){
+    item.meta.selected = !item.meta.selected;
+    saveMeta(item.id, item.meta);
+    updateSelCount();
+    render();
+    openLightbox(item.id);
+  }
+});
+
+/* ======================== UI CONTROLS ======================== */
+$cols.addEventListener('change', ()=>{
+  state.cols = parseInt($cols.value, 10);
+  document.documentElement.style.setProperty('--cols', state.cols);
+  writeLS('wm.cols', state.cols);
+});
+
+$rowHeightPct.addEventListener('change', ()=>{
+  state.rowPct = parseFloat($rowHeightPct.value);
+  updateRowHeight();
+  writeLS('wm.rowPct', state.rowPct);
+});
+
+$applySort.addEventListener('click', ()=>{
+  state.sortBy = $sortBy.value;
+  writeLS('wm.sortBy', state.sortBy);
+  render();
+});
+
+$applyFilters.addEventListener('click', ()=>{
+  state.filters.used = $fUsed.value;
+  state.filters.category = $fCategory.value;
+  state.filters.model = $fModel.value;
+  state.filters.q = $fQuery.value;
+  state.filters.selectedOnly = $fSelectedOnly.checked;
+
+  writeLS('wm.f.used', state.filters.used);
+  writeLS('wm.f.category', state.filters.category);
+  writeLS('wm.f.model', state.filters.model);
+  writeLS('wm.f.q', state.filters.q);
+  writeLS('wm.f.selectedOnly', state.filters.selectedOnly ? '1' : '0');
+
+  render();
+});
+
+$resetFilters.addEventListener('click', ()=>{
+  state.filters = {used:'any', category:'any', model:'any', q:'', selectedOnly:false};
+  $fUsed.value = 'any';
+  $fCategory.value = 'any';
+  $fModel.value = 'any';
+  $fQuery.value = '';
+  $fSelectedOnly.checked = false;
+
+  writeLS('wm.f.used', 'any');
+  writeLS('wm.f.category', 'any');
+  writeLS('wm.f.model', 'any');
+  writeLS('wm.f.q', '');
+  writeLS('wm.f.selectedOnly', '0');
+
+  render();
+});
+
+$selectVisible.addEventListener('click', ()=>{
+  const visible = applyFilters([...state.items]);
+  visible.forEach(it => {
+    it.meta.selected = true;
+    saveMeta(it.id, it.meta);
+  });
+  render();
+});
+
+$selectNone.addEventListener('click', ()=>{
+  state.items.forEach(it => {
+    it.meta.selected = false;
+    saveMeta(it.id, it.meta);
+  });
+  render();
+});
+
+$deleteSelectedBtn.addEventListener('click', batchDeletePhotos);
+
+/* ======================== FOLDER MODALS ======================== */
+$manageFoldersBtn.addEventListener('click', ()=>{
+  renderFolderList();
+  document.getElementById('folderModal').classList.add('active');
+});
+
+function closeFolderModal(){
+  document.getElementById('folderModal').classList.remove('active');
+}
+
+document.getElementById('createFolderBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('newFolderName').value.trim();
+  if(!name) return alert('Inserisci un nome per la cartella.');
+  createFolder(name);
+  document.getElementById('newFolderName').value = '';
+});
+
+$addToFolderBtn.addEventListener('click', ()=>{
+  const selected = state.items.filter(it => it.meta.selected);
+  if(!selected.length) return alert('Nessuna immagine selezionata.');
+
+  const $select = document.getElementById('targetFolder');
+  $select.innerHTML = state.folders.map(f =>
+    `<option value="${f.id}">${escapeHTML(f.name)}</option>`
+  ).join('');
+
+  if(!state.folders.length){
+    return alert('Crea prima una cartella.');
+  }
+
+  document.getElementById('addToFolderModal').classList.add('active');
+});
+
+function closeAddToFolderModal(){
+  document.getElementById('addToFolderModal').classList.remove('active');
+}
+
+document.getElementById('confirmAddToFolder').addEventListener('click', ()=>{
+  const folderId = document.getElementById('targetFolder').value;
+  const selectedIds = state.items.filter(it => it.meta.selected).map(it => it.id);
+  addImagesToFolder(folderId, selectedIds);
+});
+
+/* ======================== EXPORT / IMPORT ======================== */
+function serialize(onlySelected){
+  return {
+    _schema: 'waifuManager.v2',
+    _when: new Date().toISOString(),
+    cols: state.cols,
+    sortBy: state.sortBy,
+    rowPct: state.rowPct,
+    filters: state.filters,
+    folders: state.folders,
+    items: state.items
+      .filter(it=> !onlySelected || !!it.meta.selected)
+      .map(it=>({
+        id:it.id,
+        name:it.name,
+        caption:it.caption,
+        meta:it.meta,
+        index:it.index,
+        dim:it.dim
+      }))
+  };
+}
+
+function downloadJSON(obj, name){
+  const blob = new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$exportBtn.addEventListener('click', ()=>{
+  downloadJSON(serialize(false), `waifu-manager-all-${ts()}.json`);
+});
+
+$exportSelectedBtn.addEventListener('click', ()=>{
+  downloadJSON(serialize(true), `waifu-manager-selected-${ts()}.json`);
+});
+
+$exportPreviewBtn.addEventListener('click', async ()=>{
+  const selected = state.items.filter(it => it.meta.selected);
+  if(!selected.length) return alert('Nessuna immagine selezionata.');
+
+  showLoading('Generazione preview HTML...');
+
+  const rows = [];
+  for(const it of selected){
+    const dataUrl = await fileToDataURL(it.file);
+    rows.push({
+      name: it.name,
+      caption: it.caption,
+      who: it.meta.name || '',
+      place: it.meta.place || '',
+      rating: it.meta.rating || 0,
+      used: it.meta.used,
+      category: it.meta.category || '',
+      waifuName: it.meta.waifuName || '',
+      dataUrl
+    });
+  }
+
+  const html = buildPreviewHTML(rows);
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `preview-${ts()}.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+
+  hideLoading();
+});
+
+function buildPreviewHTML(rows){
+  return `<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waifu Manager Preview</title>
+<style>
+  :root{--gap:14px;--border:#e5e7eb;--muted:#6b7280}
+  body{margin:0;padding:20px;font:14px/1.5 system-ui,sans-serif;background:#fff;color:#111}
+  h1{font-size:24px;margin:0 0 20px;text-align:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--gap)}
+  .card{border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+  .ph{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:#f5f7f9;position:relative}
+  .ph img{max-width:100%;max-height:100%;object-fit:contain}
+  .category-badge{position:absolute;top:10px;right:10px;padding:6px 12px;border-radius:999px;font-size:10px;font-weight:700;color:#fff;text-transform:uppercase}
+  .category-sfw{background:#10b981}
+  .category-nsfw{background:#f59e0b}
+  .category-explicit{background:#ef4444}
+  .meta{padding:12px}
+  .cap{font-weight:600;margin-bottom:6px}
+  .small{color:var(--muted);font-size:12px;margin-bottom:4px}
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:540px){.grid{grid-template-columns:1fr}}
+</style>
+</head><body>
+<h1>Waifu Manager Preview (${rows.length} immagini)</h1>
+<div class="grid">
+${rows.map(r=>`
+  <div class="card">
+    <div class="ph">
+      <img src="${r.dataUrl}" alt="${escapeHTML(r.caption)}">
+      ${r.category ? `<div class="category-badge category-${r.category.toLowerCase()}">${escapeHTML(r.category)}</div>` : ''}
+    </div>
+    <div class="meta">
+      <div class="cap">${escapeHTML(r.caption)}</div>
+      ${r.waifuName ? `<div class="small"><strong>${escapeHTML(r.waifuName)}</strong></div>` : ''}
+      <div class="small">${escapeHTML(r.who)} ${r.place?'• '+escapeHTML(r.place):''} ${r.rating?'• ★'.repeat(r.rating):''} ${r.used?'• usata':''}</div>
+      <div class="small">${escapeHTML(r.name)}</div>
+    </div>
+  </div>
+`).join('')}
+</div>
+</body></html>`;
+}
+
+function fileToDataURL(file){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>res(fr.result);
+    fr.onerror=rej;
+    fr.readAsDataURL(file);
+  });
+}
+
+$importJson.addEventListener('change', (e)=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  importAll(file);
+});
+
+function importAll(file){
+  const fr = new FileReader();
+  fr.onload = async ()=>{
+    try{
+      const data = JSON.parse(fr.result.toString());
+      if(!data._schema || !data._schema.startsWith('waifuManager')) {
+        throw new Error('Schema non valido');
+      }
+
+      showLoading('Importazione dati...');
+
+      state.cols = data.cols || state.cols;
+      state.sortBy = data.sortBy || state.sortBy;
+      state.rowPct = data.rowPct || state.rowPct;
+      state.filters = {...state.filters, ...(data.filters||{})};
+      state.folders = data.folders || [];
+
+      (data.items||[]).forEach(x=>{
+        if(x.id && x.meta) saveMeta(x.id, x.meta);
+      });
+
+      saveFolders();
+
+      $cols.value = state.cols;
+      $sortBy.value = state.sortBy;
+      $rowHeightPct.value = String(state.rowPct);
+      $fUsed.value = state.filters.used;
+      $fCategory.value = state.filters.category;
+      $fModel.value = state.filters.model;
+      $fQuery.value = state.filters.q||'';
+      $fSelectedOnly.checked = !!state.filters.selectedOnly;
+
+      updateRowHeight();
+
+      hideLoading();
+      setStatus('Import completato.');
+      render();
+
+    }catch(err){
+      hideLoading();
+      alert('Import fallito: '+err.message);
+    }
+  };
+  fr.readAsText(file,'utf-8');
+}
+
+$clearBtn.addEventListener('click', ()=>{
+  if(!confirm('Eliminare TUTTI i dati salvati? Questa azione è irreversibile.')) return;
+
+  // Clear all photo metadata
+  state.items.forEach(it => deleteMeta(it.id));
+
+  // Clear folders
+  localStorage.removeItem(`${CONFIG.namespace}:folders`);
+
+  // Clear preferences
+  Object.keys(localStorage).forEach(k => {
+    if(k.startsWith('wm.')) localStorage.removeItem(k);
+  });
+
+  state.items = [];
+  state.folders = [];
+  loadedImages = [];
+  captions = [];
+
+  setStatus('Dati cancellati.');
+  render();
+});
+
+/* ======================== FILE SYSTEM ACCESS API ======================== */
+$openProjectBtn.addEventListener('click', async ()=>{
+  if(!('showOpenFilePicker' in window)){
+    alert('File System Access API non disponibile. Usa Import JSON.');
+    return;
+  }
+
+  try{
+    const [handle] = await showOpenFilePicker({
+      types:[{description:'Waifu Manager JSON', accept:{'application/json':['.json']}}]
+    });
+
+    state.fileHandle = handle;
+    const file = await handle.getFile();
+    importAll(file);
+    setStatus(`Progetto aperto: ${file.name}`);
+  }catch(e){ /* cancelled */ }
+});
+
+$saveProjectBtn.addEventListener('click', async ()=>{
+  if(!('showSaveFilePicker' in window)){
+    downloadJSON(serialize(false), `waifu-manager-${ts()}.json`);
+    return;
+  }
+
+  try{
+    if(!state.fileHandle){
+      state.fileHandle = await showSaveFilePicker({
+        suggestedName: `waifu-manager-${ts()}.json`,
+        types:[{description:'Waifu Manager JSON', accept:{'application/json':['.json']}}]
+      });
+    }
+
+    await writeHandleJSON(state.fileHandle, serialize(false));
+    setStatus('Progetto salvato.');
+  }catch(e){ console.warn(e); }
+});
+
+async function writeHandleJSON(handle, obj){
+  const writable = await handle.createWritable();
+  await writable.write(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+  await writable.close();
+}
+
+function scheduleAutosave(){
+  if(!state.fileHandle) return;
+  clearTimeout(state.autosaveTimer);
+  state.autosaveTimer = setTimeout(()=> {
+    writeHandleJSON(state.fileHandle, serialize(false)).catch(()=>{});
+  }, 500);
+}
+
+/* ======================== MULTI-SOURCE LOADING ======================== */
+$addMoreImagesBtn.addEventListener('click', () => {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.multiple = true;
+  input.accept = CONFIG.validImageTypes.join(',');
+  input.addEventListener('change', async (e) => {
+    await addMoreImages(Array.from(e.target.files || []));
+  });
+  input.click();
+});
+
+async function addMoreImages(newFiles){
+  try{
+    showLoading('Aggiunta nuove immagini...');
+
+    // Validate files
+    const validFiles = newFiles.filter(f => {
+      if(f.size > CONFIG.maxImageSize) {
+        console.warn(`File troppo grande: ${f.name}`);
+        return false;
+      }
+      return true;
+    });
+
+    if(validFiles.length === 0){
+      hideLoading();
+      alert('Nessun file valido selezionato.');
+      return;
+    }
+
+    // Sort new files
+    validFiles.sort((a,b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+
+    // Get captions for new images (use remaining captions or empty)
+    const startIdx = state.nextCaptionIndex;
+    const newItems = [];
+
+    for(let i=0; i<validFiles.length; i++){
+      const file = validFiles[i];
+      const id = makeId(file);
+
+      // Check if already loaded
+      if(state.items.find(it => it.id === id)){
+        console.warn(`Immagine già caricata: ${file.name}`);
+        continue;
+      }
+
+      const saved = loadMeta(id);
+      const captionIdx = startIdx + i;
+      const captionText = captions[captionIdx] || '';
+      const savedCaption = saved?.captionOverride ?? null;
+
+      newItems.push({
+        id,
+        name: file.name,
+        file,
+        url: URL.createObjectURL(file),
+        caption: savedCaption !== null ? savedCaption : captionText.trim(),
+        meta: {
+          name: '',
+          place: '',
+          used: false,
+          rating: 0,
+          captionOverride: null,
+          selected: false,
+          imageCount: 1,
+          waifuName: '',
+          waifuDescription: '',
+          promptPositive: '',
+          promptNegative: '',
+          aiModel: 'MeinaMix',
+          category: '',
+          settings: {
+            width: 512,
+            height: 768,
+            steps: 20,
+            cfg_scale: 7,
+            sampler_name: 'Euler a',
+            batch_size: 1
+          },
+          upscale: {
+            scale: 2,
+            upscaler: 'R-ESRGAN 4x+'
+          },
+          folder: null,
+          folderIndex: 0,
+          similarityBatch: null, // NEW
+          aiTags: [], // NEW
+          ...(saved||{})
+        },
+        index: state.items.length + i,
+        dim: {w:null,h:null}
+      });
+    }
+
+    // Add to state
+    state.items.push(...newItems);
+    state.nextCaptionIndex = startIdx + validFiles.length;
+
+    // Measure dimensions for new images
+    await measureNewImages(newItems);
+
+    recomputeBaseMaxH();
+    updateRowHeight();
+
+    hideLoading();
+    setStatus(`Aggiunte ${newItems.length} nuove immagini. Totale: ${state.items.length}`);
+    render();
+
+  }catch(err){
+    hideLoading();
+    console.error('Errore aggiunta immagini:', err);
+    alert('Errore durante aggiunta immagini: ' + err.message);
+  }
+}
+
+async function measureNewImages(items){
+  await Promise.all(items.map(it => new Promise((resolve)=>{
+    const img = new Image();
+    img.onload = ()=>{ it.dim = {w: img.naturalWidth||0, h: img.naturalHeight||0}; resolve(); };
+    img.onerror = ()=>{ it.dim = {w:0,h:0}; resolve(); };
+    img.src = it.url;
+  })));
+}
+
+/* ======================== AI SIMILARITY ANALYSIS ======================== */
+$analyzeSimilarityBtn.addEventListener('click', analyzeSimilarity);
+
+async function analyzeSimilarity(){
+  if(!state.items.length){
+    alert('Nessuna immagine caricata.');
+    return;
+  }
+
+  if(!CONFIG.azureVisionKey || !CONFIG.azureVisionEndpoint){
+    alert('Configura Azure Vision API per usare questa funzione:\n\nModifica CONFIG.azureVisionKey e CONFIG.azureVisionEndpoint nel codice.');
+    return;
+  }
+
+  try{
+    showLoading(`Analisi AI in corso (0/${state.items.length})...`);
+
+    // Analyze all images with Azure Vision
+    const analyses = [];
+    for(let i=0; i<state.items.length; i++){
+      const item = state.items[i];
+      $loadingText.textContent = `Analisi AI in corso (${i+1}/${state.items.length})...`;
+
+      try{
+        const analysis = await analyzeImageWithAI(item.file);
+        analyses.push({
+          id: item.id,
+          tags: analysis.tags || [],
+          colors: analysis.colors || [],
+          categories: analysis.categories || [],
+          description: analysis.description || ''
+        });
+
+        // Save AI tags to item
+        item.meta.aiTags = analysis.tags || [];
+        saveMeta(item.id, item.meta);
+
+      }catch(err){
+        console.error(`Errore analisi ${item.name}:`, err);
+        analyses.push({
+          id: item.id,
+          tags: [],
+          colors: [],
+          categories: [],
+          description: ''
+        });
+      }
+    }
+
+    // Create similarity batches using clustering
+    showLoading('Creazione batch di similarità...');
+    const batches = createSimilarityBatches(analyses);
+
+    // Assign batch to each item
+    batches.forEach((batch, batchIdx) => {
+      batch.imageIds.forEach(id => {
+        const item = state.items.find(it => it.id === id);
+        if(item){
+          item.meta.similarityBatch = batchIdx;
+          saveMeta(item.id, item.meta);
+        }
+      });
+    });
+
+    state.similarityBatches = batches;
+    saveSimilarityBatches();
+    updateSimilarityFilter();
+
+    hideLoading();
+    alert(`Analisi completata!\n\n${batches.length} batch di similarità creati.`);
+    render();
+
+  }catch(err){
+    hideLoading();
+    console.error('Errore analisi similarità:', err);
+    alert('Errore durante analisi: ' + err.message);
+  }
+}
+
+async function analyzeImageWithAI(file){
+  const response = await fetch(`${CONFIG.azureVisionEndpoint}/vision/v3.2/analyze?visualFeatures=Tags,Color,Categories,Description`, {
+    method: 'POST',
+    headers: {
+      'Ocp-Apim-Subscription-Key': CONFIG.azureVisionKey,
+      'Content-Type': 'application/octet-stream'
+    },
+    body: file
+  });
+
+  if(!response.ok){
+    throw new Error(`Azure Vision API error: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return {
+    tags: (data.tags || []).map(t => t.name).slice(0, 10),
+    colors: [data.color?.dominantColorForeground, data.color?.dominantColorBackground].filter(Boolean),
+    categories: (data.categories || []).map(c => c.name),
+    description: data.description?.captions?.[0]?.text || ''
+  };
+}
+
+function createSimilarityBatches(analyses){
+  // Simple clustering based on tag similarity
+  const batches = [];
+  const assigned = new Set();
+
+  analyses.forEach((analysis, idx) => {
+    if(assigned.has(analysis.id)) return;
+
+    const batch = {
+      id: `batch_${batches.length}`,
+      name: `Batch ${batches.length + 1}`,
+      imageIds: [analysis.id],
+      commonTags: [...analysis.tags],
+      colors: [...analysis.colors]
+    };
+
+    // Find similar images
+    analyses.forEach((other, otherIdx) => {
+      if(idx === otherIdx || assigned.has(other.id)) return;
+
+      const similarity = calculateTagSimilarity(analysis.tags, other.tags);
+      if(similarity > 0.3){ // 30% similarity threshold
+        batch.imageIds.push(other.id);
+        assigned.add(other.id);
+
+        // Update common tags
+        batch.commonTags = batch.commonTags.filter(tag =>
+          other.tags.includes(tag)
+        );
+      }
+    });
+
+    assigned.add(analysis.id);
+
+    // Set batch name based on common tags
+    if(batch.commonTags.length > 0){
+      batch.name = batch.commonTags.slice(0, 3).join(', ');
+    }
+
+    batches.push(batch);
+  });
+
+  return batches;
+}
+
+function calculateTagSimilarity(tags1, tags2){
+  if(!tags1.length || !tags2.length) return 0;
+
+  const set1 = new Set(tags1);
+  const set2 = new Set(tags2);
+  const intersection = [...set1].filter(tag => set2.has(tag)).length;
+  const union = new Set([...set1, ...set2]).size;
+
+  return intersection / union; // Jaccard similarity
+}
+
+function saveSimilarityBatches(){
+  try{
+    localStorage.setItem(`${CONFIG.namespace}:similarityBatches`, JSON.stringify(state.similarityBatches));
+  }catch(e){
+    console.error('Error saving similarity batches:', e);
+  }
+}
+
+function loadSimilarityBatches(){
+  try{
+    const data = localStorage.getItem(`${CONFIG.namespace}:similarityBatches`);
+    if(data){
+      state.similarityBatches = JSON.parse(data);
+      updateSimilarityFilter();
+    }
+  }catch(e){
+    console.error('Error loading similarity batches:', e);
+  }
+}
+
+function updateSimilarityFilter(){
+  // Update filter dropdown
+  const options = ['<option value="any">Tutti i batch</option>'];
+  state.similarityBatches.forEach((batch, idx) => {
+    options.push(`<option value="${idx}">${batch.name} (${batch.imageIds.length} img)</option>`);
+  });
+  $fSimilarity.innerHTML = options.join('');
+  $fSimilarity.value = state.filters.similarity;
+}
+
+/* ======================== INITIALIZATION ======================== */
+loadSimilarityBatches();
+render();
+</script>
+</body>
+</html>

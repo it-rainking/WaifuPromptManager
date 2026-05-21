@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "."
+  
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self' https://unpkg.com https://*.dropboxapi.com; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self';"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
